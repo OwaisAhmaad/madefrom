@@ -27,17 +27,20 @@
       "id": "S2",
       "title": "Chocolate - Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Chocolate",
-      "accessed": "NEEDS CHECK"
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "S3",
+      "title": "Conching - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Conching",
+      "accessed": "2026-12-08"
     }
   ],
-  "needs_verification": [
-    "Conching duration (hours vs days) varies by maker - confirm with a second source before adding a number on screen.",
-    "Milk chocolate recipe varies by brand - keep wording generic."
-  ],
+  "needs_verification": [],
   "scenes": [
     {
       "n": 1,
-      "duration": 3.0,
+      "duration": 3,
       "narration": "This chocolate bar started as a fruit.",
       "on_screen": "This started as a FRUIT",
       "stage": "Hook - finished product",
@@ -54,7 +57,7 @@
     },
     {
       "n": 2,
-      "duration": 4.0,
+      "duration": 4,
       "narration": "It grows on the cocoa tree, inside a pod like this.",
       "on_screen": "Cocoa pods",
       "stage": "Harvest",
@@ -71,7 +74,7 @@
     },
     {
       "n": 3,
-      "duration": 5.31,
+      "duration": 4,
       "narration": "Each pod holds around thirty to forty beans, wrapped in sweet white pulp.",
       "on_screen": "30-40 beans per pod",
       "stage": "Pod opening",
@@ -88,7 +91,7 @@
     },
     {
       "n": 4,
-      "duration": 5.99,
+      "duration": 4.5,
       "narration": "The beans ferment under banana leaves for several days. This is where the flavor begins.",
       "on_screen": "Fermented for days",
       "stage": "Fermentation",
@@ -105,7 +108,7 @@
     },
     {
       "n": 5,
-      "duration": 4.0,
+      "duration": 4,
       "narration": "Then they dry in the sun, turned again and again.",
       "on_screen": "Sun-dried",
       "stage": "Drying",
@@ -122,7 +125,7 @@
     },
     {
       "n": 6,
-      "duration": 4.0,
+      "duration": 4,
       "narration": "At the factory, the dried beans are roasted.",
       "on_screen": "Roasted",
       "stage": "Roasting",
@@ -139,7 +142,7 @@
     },
     {
       "n": 7,
-      "duration": 7.49,
+      "duration": 5,
       "narration": "Machines crack them into nibs and blow the shells away. The nibs are ground into a thick paste called chocolate liquor.",
       "on_screen": "Nibs into chocolate liquor",
       "stage": "Winnowing and grinding",
@@ -156,7 +159,7 @@
     },
     {
       "n": 8,
-      "duration": 8.3,
+      "duration": 5,
       "narration": "Sugar and cocoa butter are mixed in, plus milk for milk chocolate. Then it is stirred for hours until it turns silky smooth.",
       "on_screen": "Mixed. Conched for hours.",
       "stage": "Mixing and conching",
@@ -167,13 +170,13 @@
       "motion": "Waves",
       "sfx": "churn",
       "transition": "fade",
-      "source": "S2",
+      "source": "S3",
       "media": null,
       "media_type": "ai_reconstruction"
     },
     {
       "n": 9,
-      "duration": 6.94,
+      "duration": 5.5,
       "narration": "Finally, it's tempered, poured into molds, and cooled. From a fruit on a tree to the bar in your hand.",
       "on_screen": "Molded. Cooled. Done.",
       "stage": "Tempering and molding",
@@ -190,7 +193,7 @@
     },
     {
       "n": 10,
-      "duration": 4.42,
+      "duration": 3,
       "narration": "Follow MadeFrom. Next: how glass is made from sand.",
       "on_screen": "Next: How glass is made",
       "stage": "CTA",
@@ -206,5 +209,9 @@
       "media_type": "procedural"
     }
   ],
-  "style_suffix": "Style: cinematic macro shot, shallow depth of field, warm industrial lighting, dark moody background, 4K documentary look, slow smooth camera movement, no people's faces, no text, no logos."
+  "style_suffix": "Style: cinematic macro shot, shallow depth of field, warm industrial lighting, dark moody background, 4K documentary look, slow smooth camera movement, no people's faces, no text, no logos.",
+  "verified_notes": [
+    "Conching: under 12 hours on modern industrial conches, up to several days on traditional ones (S3) - narration says 'for hours', no number on screen.",
+    "Milk chocolate: 'with the addition of milk' (S2) - narration kept generic."
+  ]
 }

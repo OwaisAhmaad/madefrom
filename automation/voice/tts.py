@@ -1,5 +1,9 @@
-"""Local, offline text-to-speech. Primary engine: Piper (piper-tts; see docs/ASSET_LICENSES.md; check each
-voice's MODEL_CARD for its license). Fallback: espeak-ng (robotic, tests only).
+"""Local, offline text-to-speech.
+
+Engines, best first:
+  kokoro    Kokoro-82M via kokoro-onnx (Apache-2.0 weights). Natural, documentary-grade. Default.
+  piper     Piper voices (check each voice's MODEL_CARD license).
+  espeak-ng Robotic. Pipeline tests only; QC blocks publishing with it.
 
 Each scene's narration becomes its own WAV so scene timing follows real speech.
 """
@@ -22,8 +26,10 @@ class VoiceUnavailable(RuntimeError):
 
 def available_engine(prefer: str | None = None) -> str:
     cfg = load_config("voice")
-    order = [prefer or cfg["engine"], cfg["fallback_engine"]]
+    order = [prefer or cfg["engine"], cfg["fallback_engine"], "espeak-ng"]
     for eng in order:
+        if eng == "kokoro" and _kokoro_ready(cfg):
+            return "kokoro"
         if eng == "piper" and _piper_ready(cfg):
             return "piper"
         if eng == "espeak-ng" and (shutil.which("espeak-ng") or shutil.which("espeak")):
@@ -32,6 +38,27 @@ def available_engine(prefer: str | None = None) -> str:
         "No TTS engine ready. Install Piper (pip install piper-tts) and download a voice with "
         "'python -m automation.cli voice-download', or install espeak-ng for tests."
     )
+
+
+def _kokoro_ready(cfg: dict) -> bool:
+    try:
+        import kokoro_onnx  # noqa: F401
+    except ImportError:
+        return False
+    k = cfg.get("kokoro", {})
+    return bool(k) and (ROOT / k["model"]).exists() and (ROOT / k["voices"]).exists()
+
+
+_KOKORO = None
+
+
+def _kokoro():
+    global _KOKORO
+    if _KOKORO is None:
+        from kokoro_onnx import Kokoro
+        k = load_config("voice")["kokoro"]
+        _KOKORO = Kokoro(str(ROOT / k["model"]), str(ROOT / k["voices"]))
+    return _KOKORO
 
 
 def _piper_ready(cfg: dict) -> bool:
@@ -43,11 +70,18 @@ def _piper_ready(cfg: dict) -> bool:
     return model.exists() and model.with_suffix(".onnx.json").exists()
 
 
-def synthesize(text: str, out_wav: Path, engine: str | None = None) -> Path:
+def synthesize(text: str, out_wav: Path, engine: str | None = None, voice: str | None = None) -> Path:
     cfg = load_config("voice")
     engine = engine or available_engine()
     out_wav.parent.mkdir(parents=True, exist_ok=True)
-    if engine == "piper":
+    if engine == "kokoro":
+        import soundfile as sf
+        k = cfg["kokoro"]
+        v = voice or k["voice"]
+        lang = k["candidates"].get(v, k["lang"])
+        audio, sr = _kokoro().create(text, voice=v, speed=k["speed"], lang=lang)
+        sf.write(str(out_wav), audio, sr)
+    elif engine == "piper":
         model = ROOT / cfg["piper"]["model"]
         cmd = [sys.executable, "-m", "piper", "-m", str(model), "-f", str(out_wav),
                "--length-scale", str(cfg["piper"]["length_scale"]),
@@ -101,6 +135,20 @@ VOICE_PATHS = {
     "en_US-lessac-high": "en/en_US/lessac/high/en_US-lessac-high",
     "en_GB-alan-medium": "en/en_GB/alan/medium/en_GB-alan-medium",
 }
+
+
+def download_kokoro() -> Path:
+    """Download Kokoro model (~325 MB) + voices (~28 MB) from GitHub into models/kokoro/."""
+    import urllib.request
+
+    k = load_config("voice")["kokoro"]
+    for key in ("model", "voices"):
+        target = ROOT / k[key]
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if not target.exists():
+            log.info("downloading %s", k["download"][key])
+            urllib.request.urlretrieve(k["download"][key], target)
+    return ROOT / k["model"]
 
 
 def download_voice(name: str = "en_US-ryan-high") -> Path:

@@ -24,12 +24,12 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("brand")
     sub.add_parser("sfx")
     dv = sub.add_parser("voice-download")
-    dv.add_argument("--voice", default="en_US-ryan-high")
+    dv.add_argument("--voice", default="kokoro", help="'kokoro' (default) or a Piper voice name")
     sub.add_parser("voice-test")
     pr = sub.add_parser("produce")
     pr.add_argument("script")
     pr.add_argument("--force", action="store_true")
-    pr.add_argument("--engine", choices=["piper", "espeak-ng"])
+    pr.add_argument("--engine", choices=["kokoro", "piper", "espeak-ng"])
     apv = sub.add_parser("approve")
     apv.add_argument("script")
     apv.add_argument("--by", required=True)
@@ -47,33 +47,18 @@ def main(argv: list[str] | None = None) -> int:
         from automation.editing.sfx_gen import generate
         generate()
     elif a.cmd == "voice-download":
-        from automation.voice.tts import download_voice
-        print(download_voice(a.voice))
+        from automation.voice.tts import download_kokoro, download_voice
+        print(download_kokoro() if a.voice == "kokoro" else download_voice(a.voice))
     elif a.cmd == "voice-test":
-        from automation.voice.tts import VOICE_PATHS, synthesize, wav_seconds, available_engine
-        import shutil
         from automation.common import load_config
-        text = ("Each pod holds around thirty to forty beans, wrapped in sweet white pulp. "
-                "The beans ferment under banana leaves for several days.")
+        from automation.voice.tts import synthesize, wav_seconds
+        text = ("This chocolate bar started as a fruit. It grows on the cocoa tree, inside a pod like this. "
+                "Each pod holds around thirty to forty beans, wrapped in sweet white pulp.")
         out = ROOT / "production" / "audio" / "voice-test"
-        cfg = load_config("voice")
-        tried = 0
-        for name in VOICE_PATHS:
-            model = ROOT / "models" / "piper" / f"{name}.onnx"
-            if model.exists():
-                cfg_model = cfg["piper"]["model"]
-                cfg["piper"]["model"] = f"models/piper/{name}.onnx"
-                (ROOT / "config" / "voice.json").write_text(json.dumps(cfg, indent=2))
-                f = synthesize(text, out / f"{name}.wav", "piper")
-                print(f"{name}: {f} ({wav_seconds(f):.1f}s)")
-                cfg["piper"]["model"] = cfg_model
-                (ROOT / "config" / "voice.json").write_text(json.dumps(cfg, indent=2))
-                tried += 1
-        if shutil.which("espeak-ng"):
-            f = synthesize(text, out / "espeak-ng.wav", "espeak-ng")
-            print(f"espeak-ng (test only): {f}")
-        if not tried:
-            print("No Piper voices downloaded yet. Run: python -m automation.cli voice-download --voice <name>")
+        for v in load_config("voice")["kokoro"]["candidates"]:
+            f = synthesize(text, out / f"kokoro_{v}.wav", "kokoro", voice=v)
+            print(f"kokoro {v}: {f} ({wav_seconds(f):.1f}s)")
+        print("Listen, then set kokoro.voice in config/voice.json")
     elif a.cmd == "produce":
         from automation.pipeline import run_job
         job = run_job(a.script, force=a.force, engine=a.engine)

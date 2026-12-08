@@ -38,7 +38,11 @@ def build_audio(script, voice: dict, durations: list[float], out: Path, music: P
         filters.append(f"[{i}:a]aresample={rate},aformat=channel_layouts=mono,apad,atrim=0:{dur:.3f}[n{i}]")
         labels.append(f"[n{i}]")
     n = len(labels)
-    filters.append(f"{''.join(labels)}concat=n={n}:v=0:a=1[voice]")
+    # Cinematic narrator chain: clean lows, gentle compression, presence lift, short room tail.
+    filters.append(f"{''.join(labels)}concat=n={n}:v=0:a=1,"
+                   "highpass=f=75,equalizer=f=180:t=q:w=1:g=2,equalizer=f=3500:t=q:w=1.5:g=2.5,"
+                   "acompressor=threshold=-20dB:ratio=3:attack=8:release=150:makeup=3,"
+                   "aecho=0.85:0.6:45|85:0.10|0.06[voice]")
     mix_inputs = ["[voice]"]
     idx = n
     sfx_used, t = [], 0.0
@@ -126,6 +130,5 @@ def render(script, music: Path | None = None, engine: str | None = None) -> dict
         "sfx": audio["sfx"], "music": audio["music"], "srt": rel(srt), "ass": rel(ass),
     }
     (work / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-    script.save()  # persists stretched durations
     log.info("final render: %s (%.1fs)", final, manifest["duration"])
     return manifest

@@ -36,9 +36,9 @@ if (Have python) {
     } else { Write-Host "OK  .venv exists" -ForegroundColor Green }
 }
 
-if ((Test-Path ".venv") -and -not (Test-Path "models\piper\en_US-ryan-high.onnx")) {
-    if (Ask "Download the Piper voice en_US-ryan-high (~120 MB)?") {
-        .\.venv\Scripts\python -m automation.cli voice-download --voice en_US-ryan-high
+if ((Test-Path ".venv") -and -not (Test-Path "models\kokoro\kokoro-v1.0.onnx")) {
+    if (Ask "Download the Kokoro narrator voice from GitHub (~355 MB, Apache-2.0)?") {
+        .\.venv\Scripts\python -m automation.cli voice-download --voice kokoro
     }
 }
 

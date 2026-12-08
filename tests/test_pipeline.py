@@ -15,7 +15,7 @@ def test_chocolate_script_valid():
     s = load_script("day01-chocolate")
     assert s.is_shorts
     assert sum(sc["duration"] for sc in s.scenes) <= 60
-    assert any("VERIFY" in w for w in s.warnings)
+    assert not any("VERIFY" in w for w in s.warnings), "all facts verified"
 
 
 def test_bad_source_rejected(tmp_path):

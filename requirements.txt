@@ -1,7 +1,10 @@
 # Core (all free / open source)
 Pillow>=10.0
 numpy>=1.26
-# Voice: Piper TTS (MIT). Voices download separately; check each MODEL_CARD license.
+# Voice: Kokoro-82M (Apache-2.0) - default, natural narrator
+kokoro-onnx>=0.4
+soundfile>=0.12
+# Voice: Piper TTS (optional fallback) (MIT). Voices download separately; check each MODEL_CARD license.
 piper-tts>=1.2
 # Optional: word-level subtitle alignment (downloads a Whisper model once, ~150 MB)
 faster-whisper>=1.0

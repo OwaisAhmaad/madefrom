@@ -1,6 +1,25 @@
 {
-  "engine": "piper",
-  "fallback_engine": "espeak-ng",
+  "engine": "kokoro",
+  "fallback_engine": "piper",
+  "kokoro": {
+    "model": "models/kokoro/kokoro-v1.0.onnx",
+    "voices": "models/kokoro/voices-v1.0.bin",
+    "voice": "af_heart",
+    "lang": "en-us",
+    "speed": 0.95,
+    "candidates": {
+      "af_heart": "en-us",
+      "am_michael": "en-us",
+      "bm_george": "en-gb",
+      "af_bella": "en-us",
+      "bm_fable": "en-gb"
+    },
+    "license": "Kokoro-82M weights: Apache-2.0 (commercial use allowed)",
+    "download": {
+      "model": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx",
+      "voices": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin"
+    }
+  },
   "piper": {
     "model": "models/piper/en_US-ryan-high.onnx",
     "candidates": [
