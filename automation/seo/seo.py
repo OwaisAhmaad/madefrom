@@ -80,12 +80,28 @@ def generate(script, durations: list[float] | None = None) -> dict:
     hashtags = ["#howitsmade", f"#{slug}", "#manufacturing", "#madefrom"] + (["#shorts"] if script.is_shorts else [])
     chapters = []
     if not script.is_shorts and durations:
-        t = 0.0
-        for s, dur in zip(script.scenes, durations):
-            if not chapters or chapters[-1][1] != s["stage"]:
-                chapters.append((_fmt_t(t), s["stage"]))
+        # YouTube needs 3+ chapters, first at 0:00, each at least 10 s long; short ones are merged.
+        raw, t = [], 0.0
+        total = sum(durations)
+        for i, (s, dur) in enumerate(zip(script.scenes, durations)):
+            role = s.get("role", "process")
+            label = "Intro" if (role == "hook" and i == 0) else "Outro" if role in ("hook", "cta") else s["stage"]
+            if not raw or raw[-1][1] != label:
+                raw.append([t, label])
             t += dur
-        chapters[0] = ("0:00", chapters[0][1])
+        merged: list = []
+        for k, (start, label) in enumerate(raw):
+            end = raw[k + 1][0] if k + 1 < len(raw) else total
+            if merged and (end - start < 10 or start - merged[-1][0] < 10):
+                if end - start < 10 or start - merged[-1][0] < 10:
+                    if label != "Outro" and merged[-1][1] != "Intro":
+                        merged[-1][1] = merged[-1][1].replace(" and ", ", ") + " and " + label.lower()
+                    elif end - start >= 10:
+                        merged.append([start, label])
+                    continue
+            merged.append([start, label])
+        merged[0][0] = 0.0
+        chapters = [(_fmt_t(a), b) for a, b in merged]
     steps = " > ".join(stages)
     src_lines = "\n".join(f"- {s['title']}: {s['url']}" for s in d["sources"])
     desc = (f"{brand['promise']}\n\n{d.get('research_summary', '')}\n\n"
