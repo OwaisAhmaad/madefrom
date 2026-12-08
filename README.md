@@ -19,6 +19,20 @@ powershell -ExecutionPolicy Bypass -File scripts\setup_windows.ps1  # asks befor
 
 Roman Urdu mein: pehle `pc_audit.ps1` chalao (ye kuch install nahi karta, sirf report banata hai). Phir `setup_windows.ps1` chalao, ye har tool install karne se pehle poochega. Phir dashboard kholo aur wahan se sab kaam karo.
 
+## Two formats from one topic
+
+| | YouTube Short | YouTube Documentary |
+| --- | --- | --- |
+| Command | `python -m automation.cli create-short chocolate` | `python -m automation.cli create-documentary chocolate` |
+| Script | `content/scripts/chocolate-short.json` | `content/scripts/chocolate-documentary.json` |
+| Frame | 9:16, 1080x1920, vertical compositions | 16:9, 1920x1080, wide framing |
+| Length | 30-60 s | 5-10 min |
+| Stages | Key stages, in order (labelled as key stages) | Every stage in `research/topics/chocolate.json` |
+
+Both share one research file (stages, sources, accuracy notes) and one visual continuity bible. Each has its own timeline, narration, framing and pacing; nothing is cropped from the other format. `create-both chocolate` renders both.
+
+Continuity rules are enforced before rendering: stages must follow the researched manufacturing order, each scene's start and end material must match its stage, and a documentary must show every important stage with each scene starting from the previous scene's material.
+
 ## How a video is made
 
 ```

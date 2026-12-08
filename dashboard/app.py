@@ -105,16 +105,34 @@ elif page == "Visual Library":
             st.video(str(p))
 
 elif page == "Produce Video":
-    sel = st.selectbox("Script", scripts(), format_func=lambda p: p.stem)
-    force = st.checkbox("Redo all steps")
-    if st.button("Run production") and sel:
-        from automation.pipeline import run_job
-        with st.spinner("Rendering... this can take a few minutes"):
+    st.subheader("Create a video")
+    topics = sorted({p.stem.rsplit("-", 1)[0] for p in scripts() if p.stem.endswith(("-short", "-documentary"))})
+    topic = st.selectbox("Topic", topics)
+    c1, c2 = st.columns(2)
+    from automation.pipeline import run_job
+
+    def produce(sid: str):
+        if not (ROOT / "content" / "scripts" / f"{sid}.json").exists():
+            st.error(f"{sid}.json not found in content/scripts")
+            return
+        with st.spinner(f"Rendering {sid}... (a documentary can take 10+ minutes)"):
             try:
-                job = run_job(sel.stem, force=force)
+                job = run_job(sid, force=True)
                 st.json({k: v["status"] for k, v in job["steps"].items()})
+                st.success("Ready for review" if job.get("ready_for_review") else "QC failed - see Preview & QC")
             except Exception as e:  # noqa: BLE001
                 st.error(f"Failed: {e}")
+
+    with c1:
+        st.markdown("**YouTube Short**  \n9:16 · 1080x1920 · 30-60 s · key stages")
+        if st.button("Create YouTube Short", type="primary") and topic:
+            produce(f"{topic}-short")
+    with c2:
+        st.markdown("**YouTube Documentary**  \n16:9 · 1920x1080 · 5-10 min · every stage")
+        if st.button("Create YouTube Documentary", type="primary") and topic:
+            produce(f"{topic}-documentary")
+    st.caption("Both formats come from the same research file (research/topics/<topic>.json) and continuity "
+               "bible, with separate scripts, framing, pacing and narration.")
 
 elif page == "Thumbnails":
     sel = st.selectbox("Script", scripts(), format_func=lambda p: p.stem)

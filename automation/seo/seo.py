@@ -30,12 +30,28 @@ def _fmt_t(x: float) -> str:
     return f"{x // 60}:{x % 60:02d}"
 
 
+def _disclosure(script) -> str:
+    types = {s.get("media_type") for s in script.scenes if s.get("role", "process") == "process"}
+    parts = []
+    if "procedural" in types:
+        parts.append("Visuals are animated illustrations of each step, not real factory footage.")
+    if "ai_reconstruction" in types:
+        parts.append("Some visuals are AI-generated reconstructions (labelled as altered or synthetic content on YouTube).")
+    if "stock_illustrative" in types:
+        parts.append("Some shots are illustrative stock footage, not the exact factory described.")
+    if script.is_shorts and script.data.get("research"):
+        parts.append("This Short shows key stages only; the full process is in our documentary.")
+    parts.append("Facts are checked against the sources below.")
+    return " ".join(parts) + "\n\n"
+
+
 def generate(script, durations: list[float] | None = None) -> dict:
     d = script.data
     brand = load_config("brand")
     product = _product(d["topic"])
     p_low = product.lower()
-    stages = [s["stage"] for s in script.scenes if s["stage"] not in ("Hook - finished product", "CTA")]
+    stages = [s["stage"] for s in script.scenes
+              if s.get("role", "process") == "process" and s["stage"] not in ("Hook - finished product", "CTA")]
     raw = d.get("raw_material") or ""
     title = f"{d['topic']} {'🍫' if 'chocolate' in p_low else ''}".strip()
     if script.is_shorts:
@@ -75,9 +91,8 @@ def generate(script, durations: list[float] | None = None) -> dict:
     desc = (f"{brand['promise']}\n\n{d.get('research_summary', '')}\n\n"
             f"Steps: {steps}\n\n"
             + ("Chapters:\n" + "\n".join(f"{a} {b}" for a, b in chapters) + "\n\n" if chapters else "")
-            + "Visuals include AI-generated reconstructions of the process (labelled as altered or synthetic "
-              "content on YouTube). Facts are checked against the sources below.\n\n"
-            f"Sources:\n{src_lines}\n\n{brand['name']} - {brand['tagline']}\n\n{' '.join(hashtags[:3])}")
+            + _disclosure(script)
+            + f"Sources:\n{src_lines}\n\n{brand['name']} - {brand['tagline']}\n\n{' '.join(hashtags[:3])}")
     meta = {
         "id": script.id,
         "format": d["format"],
@@ -98,7 +113,7 @@ def generate(script, durations: list[float] | None = None) -> dict:
             "instagram": f"{d['hook']}\n\nFull process: {steps}.\n\n{' '.join(hashtags[:4])}",
             "facebook": f"{d['hook']} Here's the whole process, step by step.",
         },
-        "ai_disclosure": load_config("automation")["contains_synthetic_media"],
+        "ai_disclosure": any(s.get("media_type") == "ai_reconstruction" for s in script.scenes),
     }
     out = ROOT / "content" / "seo" / f"{script.id}.json"
     out.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

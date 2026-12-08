@@ -57,9 +57,10 @@ class Cam:
 
     def __init__(self, w: int, h: int, zoom: float = 1.0, dx: float = 0, dy: float = 0):
         # vertical: keep graphics between the on-screen title (top) and captions (lower third)
-        self.s = min(w, h) / 1080 * zoom * (0.84 if h > w else 0.85)
+        # landscape: wider "establishing" framing so tall machines fit the 16:9 frame
+        self.s = min(w, h) / 1080 * zoom * (0.84 if h > w else 0.60)
         self.cx = w / 2 + dx * self.s
-        self.cy = h * (0.455 if h > w else 0.52) + dy * self.s
+        self.cy = h * (0.455 if h > w else 0.47) + dy * self.s
 
     def p(self, x, y):
         return (self.cx + x * self.s, self.cy + y * self.s)
@@ -413,11 +414,11 @@ def mold_pour(img, d, t, sec, w, h, R):
     # moving mold cavities, filled when they pass under the nozzle at x=0
     speed = 160
     for i in range(10):
-        x = -620 + i * 190 + 420 - sec * speed
+        x = -620 + i * 190 - 420 + sec * speed
         x = (x + 760) % 1520 - 760
         d.rectangle(cam.box(x - 80, belt_y - 110, x + 80, belt_y), fill=(205, 210, 216))
         d.rectangle(cam.box(x - 62, belt_y - 92, x + 62, belt_y - 14), fill=(150, 158, 166))
-        fill = clamp((40 - x) / 120)
+        fill = clamp((x + 40) / 120)
         if fill > 0:
             top = belt_y - 14 - 78 * fill
             d.rectangle(cam.box(x - 62, top, x + 62, belt_y - 14), fill=CH)
@@ -436,8 +437,7 @@ def mold_pour(img, d, t, sec, w, h, R):
         chocolate_bar(d, cam, 0, -150 + 120 * (1 - e), 300 * (0.6 + 0.4 * e), 440 * (0.6 + 0.4 * e), alpha=e)
 
 
-ANIMATIONS = {f.__name__: f for f in
-              (hook_snap, pod_tree, pod_open, ferment, drying, roasting, winnow_grind, conche, mold_pour)}
+# ANIMATIONS registry is defined at the end of the module (after all scenes).
 
 
 def _resources(name: str, duration: float, seed: int) -> dict:
@@ -468,18 +468,34 @@ def _resources(name: str, duration: float, seed: int) -> dict:
     R["nibs"] = [(rnd.uniform(-60, 60), rnd.random(), rnd.uniform(5, 10)) for _ in range(46)]
     R["shells"] = [(rnd.uniform(-40, 60), rnd.random(), rnd.uniform(7, 13)) for _ in range(24)]
     R["sugar"] = [(rnd.uniform(-300, 60), rnd.random()) for _ in range(60)]
+    R["clean_beans"] = [(rnd.uniform(-14, 4), rnd.random()) for _ in range(46)]
+    R["debris"] = [(rnd.uniform(-560, 260), rnd.random(), rnd.random() < 0.6) for _ in range(16)]
+    R["dust"] = [(rnd.uniform(-260, 60), rnd.random()) for _ in range(30)]
+    R["flakes"] = [(rnd.uniform(-20, 40), rnd.random()) for _ in range(40)]
+    R["air"] = [(rnd.uniform(-360, 300), rnd.random()) for _ in range(40)]
     return R
 
 
-def render(name: str, duration: float, w: int, h: int, fps: int, out: Path, seed: int = 1) -> Path:
-    """Render one animation to an MP4 (video only)."""
+def parse(spec: str) -> tuple[str, float, float]:
+    """'conche@0.5-1' -> ('conche', 0.5, 1.0). Plays only that slice of the animation."""
+    if "@" in spec:
+        name, win = spec.split("@", 1)
+        a, b = (float(x) for x in win.split("-"))
+        return name, a, b
+    return spec, 0.0, 1.0
+
+
+def render(spec: str, duration: float, w: int, h: int, fps: int, out: Path, seed: int = 1) -> Path:
+    """Render one animation (optionally a time slice, 'name@a-b') to an MP4 (video only)."""
+    name, wa, wb = parse(spec)
     if name not in ANIMATIONS:
         raise ValueError(f"unknown animation '{name}'. Available: {sorted(ANIMATIONS)}")
     require_tool("ffmpeg")
     fn = ANIMATIONS[name]
     enc = load_config("video")["encode"]
     bg = industrial_background(w, h, seed=seed * 7 + 3).convert("RGB")
-    R = _resources(name, duration, seed)
+    full = duration / max(0.05, wb - wa)  # the whole animation's length at this pace
+    R = _resources(name, full, seed)
     frames = max(1, int(round(duration * fps)))
     out.parent.mkdir(parents=True, exist_ok=True)
     proc = subprocess.Popen(
@@ -488,8 +504,8 @@ def render(name: str, duration: float, w: int, h: int, fps: int, out: Path, seed
          "-pix_fmt", enc["pix_fmt"], str(out)], stdin=subprocess.PIPE, stderr=subprocess.PIPE)
     try:
         for i in range(frames):
-            t = i / max(1, frames - 1)
-            sec = i / fps
+            t = wa + (wb - wa) * i / max(1, frames - 1)
+            sec = t * full
             img = bg.copy()
             d = ImageDraw.Draw(img, "RGBA")
             fn(img, d, t, sec, w, h, R)
@@ -518,3 +534,344 @@ def preview_sheet(path: Path, w: int = 1080, h: int = 1920) -> Path:
             sheet.paste(img.resize((tw, th)), (c * tw, r * th))
     sheet.save(path)
     return path
+
+
+# ---------------------------------------------------------------- factory stages (added for the full process)
+SACK, SACK_D = (176, 140, 92), (138, 104, 64)
+WRAP, WRAP_D = (226, 120, 34), (150, 70, 20)
+BOX, BOX_D = (176, 132, 82), (130, 92, 54)
+ICE = (150, 200, 235)
+
+
+def _sack(d, cam, x, y, sc=1.0, label=True):
+    d.rounded_rectangle(cam.box(x - 70 * sc, y - 42 * sc, x + 70 * sc, y + 42 * sc), radius=cam.r(22 * sc), fill=SACK)
+    d.line(cam.pts([(x - 60 * sc, y - 30 * sc), (x + 60 * sc, y - 30 * sc)]), fill=SACK_D, width=max(1, int(cam.r(3))))
+    for k in range(-3, 4):
+        d.line(cam.pts([(x + k * 18 * sc, y - 36 * sc), (x + k * 18 * sc + 4, y + 36 * sc)]), fill=rgba(SACK_D, 0.45), width=1)
+    if label:
+        d.rectangle(cam.box(x - 30 * sc, y - 8 * sc, x + 30 * sc, y + 10 * sc), fill=rgba(SACK_D, 0.8))
+
+
+def _belt(d, cam, y, sec, x0=-760, x1=760, speed=160):
+    d.rectangle(cam.box(x0, y, x1, y + 34), fill=STEEL_D)
+    for k in range(40):
+        x = x0 + ((k * 60 + sec * speed) % (x1 - x0))
+        d.line(cam.pts([(x, y + 6), (x, y + 28)]), fill=rgba(STEEL, 0.55), width=max(1, int(cam.r(3))))
+    for x in (x0 + 30, x1 - 30):
+        d.ellipse(cam.box(x - 34, y, x + 34, y + 68), fill=STEEL)
+
+
+def _bar_side(d, cam, x, y, w=150, h=26, color=CH, alpha=1.0, broken=False):
+    pts = [(x - w / 2, y - h), (x + w / 2, y - h), (x + w / 2, y), (x - w / 2, y)]
+    if broken:
+        pts = [(x - w / 2, y - h), (x + w / 6, y - h), (x - w / 12, y - h / 2), (x + w / 4, y), (x - w / 2, y)]
+    d.polygon(cam.pts(pts), fill=rgba(color, alpha))
+    if not broken:
+        for k in (-1, 0, 1):
+            d.line(cam.pts([(x + k * w / 3.2, y - h + 4), (x + k * w / 3.2, y - 4)]), fill=rgba(CH_D, alpha), width=max(1, int(cam.r(3))))
+        d.line(cam.pts([(x - w / 2 + 6, y - h + 5), (x + w / 2 - 6, y - h + 5)]), fill=rgba(GLOSS, 0.35 * alpha), width=max(1, int(cam.r(3))))
+
+
+def _wrapped(d, cam, x, y, w=160, h=34, closed=1.0):
+    d.rectangle(cam.box(x - w / 2, y - h, x + w / 2, y), fill=WRAP)
+    d.rectangle(cam.box(x - w / 2 + 30, y - h, x + w / 2 - 30, y - h + 12), fill=rgba(CH_D, 0.9))
+    for ex in (x - w / 2, x + w / 2 - 14):
+        d.rectangle(cam.box(ex, y - h - 4, ex + 14, y + 4), fill=WRAP_D)
+        for k in range(4):
+            d.line(cam.pts([(ex + 3 * k + 2, y - h - 4), (ex + 3 * k + 2, y + 4)]), fill=rgba((0, 0, 0), 0.25), width=1)
+
+
+def transport(img, d, t, sec, w, h, R):
+    cam = Cam(w, h, zoom=0.92)
+    # sea + ship hull at right
+    d.rectangle(cam.box(-900, 260, 900, 700), fill=(22, 40, 58))
+    for k in range(8):
+        x = -900 + ((k * 260 + sec * 40) % 1800)
+        d.line(cam.pts([(x, 300 + k % 3 * 40), (x + 90, 300 + k % 3 * 40)]), fill=rgba((120, 160, 190), 0.35), width=int(cam.r(3)))
+    bob = 6 * math.sin(sec * 1.4)
+    d.polygon(cam.pts([(140, 120 + bob), (900, 120 + bob), (860, 300 + bob), (190, 300 + bob)]), fill=(60, 66, 76))
+    d.rectangle(cam.box(140, 104 + bob, 900, 124 + bob), fill=(170, 60, 40))
+    # cargo already loaded on ship
+    loaded = int(ease((t - 0.25) / 0.6) * 6)
+    for k in range(loaded):
+        _sack(d, cam, 300 + (k % 3) * 150, 60 + bob - (k // 3) * 84, 1.0)
+    # dock + truck
+    d.rectangle(cam.box(-900, 200, 120, 300), fill=(52, 48, 46))
+    tx = -1100 + 900 * ease(t / 0.3)
+    d.rectangle(cam.box(tx - 260, 40, tx + 120, 170), fill=(70, 78, 90))
+    d.rectangle(cam.box(tx + 120, 70, tx + 240, 170), fill=(200, 110, 40))
+    d.rectangle(cam.box(tx + 150, 86, tx + 220, 124), fill=(150, 200, 230))
+    for k in range(3 - min(3, max(0, loaded - 3))):
+        _sack(d, cam, tx - 170 + k * 130, 0, 0.9)
+    for wx in (tx - 180, tx + 170):
+        d.ellipse(cam.box(wx - 34, 150, wx + 34, 218), fill=(30, 30, 32))
+        a = sec * 6
+        d.line(cam.pts([(wx, 184), (wx + 26 * math.cos(a), 184 + 26 * math.sin(a))]), fill=STEEL, width=int(cam.r(5)))
+    # crane swinging one sack from truck to ship
+    d.rectangle(cam.box(40, -620, 70, 200), fill=(230, 160, 40))
+    d.rectangle(cam.box(-300, -620, 700, -590), fill=(230, 160, 40))
+    phase = (sec * 0.5) % 1 if 0.3 < t < 0.9 else 0
+    hx = lerp(-150, 450, ease(phase))
+    hy = -300 + 200 * math.sin(math.pi * phase) * -0.5
+    d.line(cam.pts([(hx, -590), (hx, hy - 40)]), fill=STEEL_L, width=int(cam.r(3)))
+    if phase > 0:
+        _sack(d, cam, hx, hy, 0.9)
+
+
+def cleaning(img, d, t, sec, w, h, R):
+    cam = Cam(w, h, zoom=0.95)
+    shake = 5 * math.sin(sec * 38)
+    # inclined sieve deck
+    d.polygon(cam.pts([(-640, -150 + shake), (520, 40 + shake), (520, 70 + shake), (-640, -120 + shake)]), fill=STEEL)
+    for k in range(30):
+        x = -620 + k * 38
+        y = -150 + (x + 640) * 190 / 1160 + shake
+        d.line(cam.pts([(x, y + 4), (x, y + 26)]), fill=STEEL_D, width=1)
+    # legs + springs
+    for x in (-560, 420):
+        y = -100 + (x + 640) * 190 / 1160
+        d.rectangle(cam.box(x - 12, y + 40, x + 12, 420), fill=STEEL_D)
+    # beans travelling down the deck
+    for i, (u, ph) in enumerate(R["clean_beans"]):
+        p = (sec * 0.25 + ph) % 1
+        x = -620 + p * 1140
+        y = -170 + (x + 640) * 190 / 1160 + shake + u
+        bean(d, cam, x, y, BEAN_DRY, ang=i + p * 6)
+    # debris falling through into the bin
+    for i, (x0, ph, kind) in enumerate(R["debris"]):
+        p = (sec * 0.6 + ph) % 1
+        y = (-120 + (x0 + 640) * 190 / 1160) + p * 420
+        col = (120, 120, 116) if kind else (150, 120, 70)
+        if kind:
+            d.ellipse(cam.box(x0 - 7, y - 6, x0 + 7, y + 6), fill=col)
+        else:
+            d.line(cam.pts([(x0 - 14, y), (x0 + 14, y + 6)]), fill=col, width=int(cam.r(4)))
+    d.rectangle(cam.box(-520, 320, 300, 430), fill=(54, 58, 66))
+    # dust extraction hood
+    d.polygon(cam.pts([(-300, -520), (100, -520), (60, -400), (-260, -400)]), fill=STEEL_D)
+    for i, (x0, ph) in enumerate(R["dust"]):
+        p = (sec * 0.5 + ph) % 1
+        d.ellipse(cam.box(x0 - 5, -100 - p * 300, x0 + 5, -90 - p * 300), fill=rgba((200, 190, 170), 0.4 * (1 - p)))
+    # clean beans out on a belt
+    _belt(d, cam, 120, sec, 520, 900)
+
+
+def mixing(img, d, t, sec, w, h, R):
+    cam = Cam(w, h, zoom=0.95)
+    paste = lerp((60, 34, 22), CH_MILK, ease(t) * 0.7)
+    # hoppers
+    for i, (x, col, lab) in enumerate(((-300, (58, 32, 20), "liquor"), (-100, (248, 248, 244), "sugar"),
+                                        (100, (238, 214, 160), "butter"), (300, (246, 240, 226), "milk"))):
+        d.polygon(cam.pts([(x - 80, -720), (x + 80, -720), (x + 26, -560), (x - 26, -560)]), fill=STEEL)
+        start = 0.08 + i * 0.16
+        on = start < t < start + 0.32
+        if on:
+            if i in (1, 3):
+                for k in range(14):
+                    yy = -550 + ((sec * 500 + k * 37) % 420)
+                    d.rectangle(cam.box(x - 10 + (k % 3) * 8, yy, x - 4 + (k % 3) * 8, yy + 6), fill=col)
+            else:
+                d.rectangle(cam.box(x - 10, -560, x + 10, -120), fill=col)
+    # bowl
+    d.pieslice(cam.box(-460, -420, 460, 380), 0, 180, fill=STEEL_D)
+    level = -40 - 60 * ease(t)
+    d.chord(cam.box(-430, level - 420 - level, 430, 360), 0, 180, fill=paste)
+    surf = [(x, level + 10 * math.sin(x / 50 + sec * 4)) for x in range(-420, 421, 20)]
+    d.line(cam.pts(surf), fill=rgba(GLOSS, 0.3), width=int(cam.r(5)))
+    # rotating paddle
+    a = sec * 2.4
+    for k in range(2):
+        aa = a + k * math.pi
+        d.line(cam.pts([(0, -260), (240 * math.cos(aa), 120 + 60 * math.sin(aa))]), fill=STEEL_L, width=int(cam.r(18)))
+    d.rectangle(cam.box(-16, -560, 16, -40), fill=STEEL)
+    d.arc(cam.box(-460, -420, 460, 380), 0, 180, fill=STEEL, width=int(cam.r(16)))
+
+
+def refining(img, d, t, sec, w, h, R):
+    cam = Cam(w, h, zoom=0.95)
+    rolls = [(-300, 300), (-150, 150), (0, 0), (150, -150), (300, -300)]
+    for i, (x, y) in enumerate(rolls):
+        a = sec * (3 + i) * (1 if i % 2 else -1)
+        d.ellipse(cam.box(x - 105, y - 105, x + 105, y + 105), fill=STEEL)
+        d.ellipse(cam.box(x - 105, y - 105, x + 105, y + 105), outline=STEEL_L, width=int(cam.r(4)))
+        film = 10 + i * 4
+        d.arc(cam.box(x - 105 - film / 2, y - 105 - film / 2, x + 105 + film / 2, y + 105 + film / 2),
+              math.degrees(a) % 360, (math.degrees(a) + 200) % 360, fill=lerp(CH_MILK, (150, 100, 66), i / 4),
+              width=int(cam.r(film)))
+        d.line(cam.pts([(x, y), (x + 90 * math.cos(a), y + 90 * math.sin(a))]), fill=STEEL_D, width=int(cam.r(6)))
+    # paste entering at bottom roll, fine flakes leaving from top roll scraper
+    d.polygon(cam.pts([(-520, 420), (-360, 420), (-300, 400), (-440, 470)]), fill=CH_MILK)
+    d.polygon(cam.pts([(390, -370), (470, -300), (460, -290), (380, -355)]), fill=STEEL_L)
+    for i, (dx, ph) in enumerate(R["flakes"]):
+        p = (sec * 0.7 + ph) % 1
+        x, y = 440 + dx + p * 120, -300 + p * 620
+        d.polygon(cam.pts(ellipse_pts(x, y, 9, 4, i + p * 5, 5)), fill=(150, 100, 66))
+
+
+def tempering(img, d, t, sec, w, h, R):
+    cam = Cam(w, h, zoom=0.95)
+    # tank
+    d.rounded_rectangle(cam.box(-520, -260, 20, 360), radius=cam.r(40), fill=STEEL_D)
+    surf = [(x, -150 + 10 * math.sin(x / 40 + sec * 3)) for x in range(-500, 1, 20)]
+    d.polygon(cam.pts(surf + [(0, 340), (-500, 340)]), fill=CH)
+    a = sec * 2
+    d.line(cam.pts([(-250, -300), (-250 + 140 * math.cos(a), 140 + 40 * math.sin(a))]), fill=STEEL_L, width=int(cam.r(14)))
+    d.rounded_rectangle(cam.box(-520, -260, 20, 360), radius=cam.r(40), outline=STEEL, width=int(cam.r(12)))
+    # temperature curve panel: 45 C -> 27 C -> 31 C (dark chocolate example)
+    px0, py0, pw, ph_ = 90, -320, 460, 380
+    d.rounded_rectangle(cam.box(px0, py0, px0 + pw, py0 + ph_), radius=cam.r(20), fill=(26, 30, 36))
+    temps = [(0.0, 45), (0.45, 27), (0.75, 31), (1.0, 31)]
+
+    def T(u):
+        for (a0, t0), (a1, t1) in zip(temps, temps[1:]):
+            if u <= a1:
+                return t0 + (t1 - t0) * ease((u - a0) / (a1 - a0))
+        return temps[-1][1]
+
+    def py(temp):
+        return py0 + ph_ - 40 - (temp - 24) / 24 * (ph_ - 80)
+
+    pts = [(px0 + 30 + u * (pw - 60), py(T(u))) for u in [k / 40 for k in range(41)] if u <= t]
+    if len(pts) > 1:
+        d.line(cam.pts(pts), fill=ORANGE, width=int(cam.r(6)))
+        x, y = pts[-1]
+        d.ellipse(cam.box(x - 12, y - 12, x + 12, y + 12), fill=(255, 220, 160))
+    from automation.common import brand_font
+    f = brand_font(max(10, int(cam.r(34))), 800)
+    cur = T(t)
+    d.text(cam.p(px0 + 30, py0 + 18), f"{cur:0.0f}°C", font=f, fill=(255, 255, 255))
+    # tempered stream out
+    d.rectangle(cam.box(-60, 360, -40, 560), fill=CH)
+
+
+def cooling(img, d, t, sec, w, h, R):
+    cam = Cam(w, h, zoom=0.95)
+    belt_y = 200
+    _belt(d, cam, belt_y, sec)
+    speed = 150
+    for i in range(9):
+        x = -760 + ((i * 200 + sec * speed) % 1520)
+        inside = -360 < x < 360
+        depth = clamp((x + 360) / 720)
+        col = lerp((100, 60, 38), (70, 40, 24), depth)
+        d.rectangle(cam.box(x - 80, belt_y - 70, x + 80, belt_y), fill=(205, 210, 216))
+        d.rectangle(cam.box(x - 64, belt_y - 56, x + 64, belt_y - 12), fill=col)
+        if depth < 0.3:
+            d.line(cam.pts([(x - 50, belt_y - 50), (x + 30, belt_y - 50)]), fill=rgba(GLOSS, 0.35), width=int(cam.r(4)))
+    # tunnel housing (semi transparent front)
+    d.rectangle(cam.box(-380, -160, 380, belt_y + 60), fill=rgba((40, 70, 100), 0.55))
+    d.rectangle(cam.box(-380, -160, 380, belt_y + 60), outline=STEEL, width=int(cam.r(10)))
+    for zx in (-260, 0, 260):
+        d.rectangle(cam.box(zx - 60, -150, zx + 60, -110), fill=(30, 50, 70))
+    # cold air
+    for i, (x0, ph) in enumerate(R["air"]):
+        p = (sec * 0.8 + ph) % 1
+        x = x0 + p * 60
+        y = -100 + p * 260
+        d.line(cam.pts([(x, y), (x + 30, y + 14)]), fill=rgba(ICE, 0.55 * (1 - p)), width=int(cam.r(3)))
+
+
+def demold(img, d, t, sec, w, h, R):
+    cam = Cam(w, h, zoom=0.95)
+    belt_y = 320
+    _belt(d, cam, belt_y, sec)
+    cyc = (sec * 0.45) % 1
+    flip = ease(cyc / 0.4) * math.pi
+    tap = 6 * math.sin(sec * 40) if 0.4 < cyc < 0.5 else 0
+    # mold above the belt, flipping over
+    mx, my = 0, -160 + tap
+    tray = [(-260, -40), (260, -40), (260, 40), (-260, 40)]
+    d.polygon(cam.pts(rot([(mx + x, my + y) for x, y in tray], mx, my, flip)), fill=(205, 210, 216))
+    for k in (-1, 0, 1):
+        cav = [(mx + k * 170 - 70, my - 30), (mx + k * 170 + 70, my - 30), (mx + k * 170 + 70, my + 20), (mx + k * 170 - 70, my + 20)]
+        if cyc < 0.45:
+            d.polygon(cam.pts(rot(cav, mx, my, flip)), fill=(70, 40, 24))
+    # bars dropping out after the flip, then carried right on the belt
+    if cyc >= 0.45:
+        q = (cyc - 0.45) / 0.55
+        for k in (-1, 0, 1):
+            fall = min(1.0, q * 3)
+            bx = k * 170 + q * 260
+            by = lerp(my + 40, belt_y, fall * fall)
+            _bar_side(d, cam, bx, by, 140, 30, (70, 40, 24))
+    for k in range(4):
+        bx = 260 + k * 200 + (sec * 160) % 200
+        _bar_side(d, cam, bx, belt_y, 140, 30, (70, 40, 24))
+
+
+def inspection(img, d, t, sec, w, h, R):
+    cam = Cam(w, h, zoom=0.95)
+    belt_y = 260
+    _belt(d, cam, belt_y, sec)
+    speed = 170
+    for i in range(8):
+        x = -760 + ((i * 190 + sec * speed) % 1520)
+        bad = i == 3
+        if bad and x > 60:
+            push = ease((x - 60) / 120)
+            _bar_side(d, cam, x, belt_y + 220 * push, 140, 30, (70, 40, 24), broken=True)
+        else:
+            _bar_side(d, cam, x, belt_y, 140, 30, (70, 40, 24), broken=bad)
+    # scanner gate
+    d.rectangle(cam.box(-150, -220, -120, belt_y + 40), fill=STEEL)
+    d.rectangle(cam.box(120, -220, 150, belt_y + 40), fill=STEEL)
+    d.rectangle(cam.box(-150, -250, 150, -200), fill=STEEL_D)
+    sweep = math.sin(sec * 5)
+    d.line(cam.pts([(-110, belt_y - 40 + sweep * 30), (110, belt_y - 40 + sweep * 30)]), fill=rgba((90, 230, 140), 0.9), width=int(cam.r(5)))
+    glow(img, cam, 0, belt_y - 40, 120, (90, 230, 140), 0.25)
+    # pusher + reject bin
+    d.rectangle(cam.box(150, belt_y - 140, 230, belt_y - 110), fill=STEEL_L)
+    d.rectangle(cam.box(80, belt_y + 200, 360, belt_y + 320), fill=(54, 58, 66))
+    # status light
+    ok = (sec % 1.2) < 0.9
+    d.ellipse(cam.box(-30, -330, 30, -270), fill=(90, 230, 140) if ok else (230, 80, 60))
+
+
+def packaging(img, d, t, sec, w, h, R):
+    cam = Cam(w, h, zoom=0.95)
+    belt_y = 240
+    _belt(d, cam, belt_y, sec)
+    # film roll feeding the wrapper
+    a = sec * 3
+    d.ellipse(cam.box(-120, -520, 120, -280), fill=WRAP)
+    d.ellipse(cam.box(-40, -440, 40, -360), fill=STEEL_D)
+    d.line(cam.pts([(0, -400), (60 * math.cos(a), -400 + 60 * math.sin(a))]), fill=WRAP_D, width=int(cam.r(6)))
+    d.polygon(cam.pts([(100, -330), (120, -320), (30, belt_y - 60), (10, belt_y - 70)]), fill=rgba(WRAP, 0.8))
+    # wrapper body
+    d.rectangle(cam.box(-140, belt_y - 140, 140, belt_y - 50), fill=STEEL_D)
+    jaw = 18 * abs(math.sin(sec * 6))
+    d.rectangle(cam.box(160, belt_y - 120 - jaw, 200, belt_y - 80 - jaw), fill=STEEL_L)
+    d.rectangle(cam.box(160, belt_y - 40 + jaw, 200, belt_y + jaw), fill=STEEL_L)
+    for i in range(8):
+        x = -760 + ((i * 190 + sec * 170) % 1520)
+        if x < -140:
+            _bar_side(d, cam, x, belt_y, 140, 30, (70, 40, 24))
+        elif x > 140:
+            _wrapped(d, cam, x, belt_y)
+
+
+def boxing(img, d, t, sec, w, h, R):
+    cam = Cam(w, h, zoom=0.95)
+    belt_y = 300
+    _belt(d, cam, belt_y, sec, speed=110)
+    # chute of wrapped bars dropping into the open box under it
+    fill_cyc = (sec * 0.35) % 1
+    for k in range(5):
+        p = (fill_cyc * 5 - k)
+        if 0 < p < 1:
+            _wrapped(d, cam, -40, lerp(-500, belt_y - 40 - k * 14, ease(p)))
+    # boxes moving right; the one under the chute fills up
+    for i in range(5):
+        x = -700 + ((i * 360 + sec * 110) % 1800) - 160
+        d.rectangle(cam.box(x - 140, belt_y - 160, x + 140, belt_y), fill=BOX)
+        d.line(cam.pts([(x - 140, belt_y - 120), (x + 140, belt_y - 120)]), fill=BOX_D, width=int(cam.r(4)))
+        d.polygon(cam.pts([(x - 140, belt_y - 160), (x - 180, belt_y - 210), (x - 40, belt_y - 210), (x, belt_y - 160)]), fill=BOX_D)
+        if x > 60:
+            d.rectangle(cam.box(x - 140, belt_y - 175, x + 140, belt_y - 160), fill=BOX_D)
+            d.rectangle(cam.box(x - 30, belt_y - 175, x + 30, belt_y), fill=rgba((230, 220, 200), 0.7))
+    d.rectangle(cam.box(-110, -640, 30, -480), fill=STEEL)
+
+
+ANIMATIONS = {f.__name__: f for f in
+              (hook_snap, pod_tree, pod_open, ferment, drying, transport, cleaning, roasting, winnow_grind,
+               mixing, refining, conche, tempering, mold_pour, cooling, demold, inspection, packaging, boxing)}

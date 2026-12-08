@@ -84,7 +84,8 @@ def upload(video_id: str) -> dict:
     manifest = json.loads((ROOT / "production" / "renders" / video_id / "manifest.json").read_text())
     video_file = ROOT / manifest["final"]
     status = {"privacyStatus": rec["privacy"], "selfDeclaredMadeForKids": auto["made_for_kids"],
-              "containsSyntheticMedia": auto["contains_synthetic_media"]}
+              # realistic AI reconstructions need YouTube's altered/synthetic disclosure
+              "containsSyntheticMedia": bool(meta.get("ai_disclosure", auto["contains_synthetic_media"]))}
     if rec.get("publish_at_local"):
         local = datetime.strptime(rec["publish_at_local"], "%Y-%m-%d %H:%M").replace(
             tzinfo=ZoneInfo(auto["publish_timezone"]))

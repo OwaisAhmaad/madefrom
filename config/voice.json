@@ -18,7 +18,8 @@
     "download": {
       "model": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx",
       "voices": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin"
-    }
+    },
+    "speed_long": 0.9
   },
   "piper": {
     "model": "models/piper/en_US-ryan-high.onnx",
@@ -36,5 +37,6 @@
     "note": "Robotic quality. Use only for pipeline tests, never for published videos."
   },
   "sample_rate": 22050,
-  "pad_seconds_after_scene": 0.35
+  "pad_seconds_after_scene": 0.35,
+  "pad_seconds_long": 1.4
 }

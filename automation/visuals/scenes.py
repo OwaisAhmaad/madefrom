@@ -26,10 +26,15 @@ def frame_size(script) -> tuple[int, int, int]:
     return v["width"], v["height"], v["fps"]
 
 
-def text_overlay(text: str, w: int, h: int, path: Path) -> Path:
-    """Transparent PNG with the scene's on-screen text near the top third."""
+def text_overlay(text: str, w: int, h: int, path: Path, tag: str | None = None) -> Path:
+    """Transparent PNG with the scene's on-screen text, plus an optional small
+    disclosure tag (e.g. 'Animated illustration') in the top-left corner."""
     colors = load_config("brand")["colors"]
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    if tag:
+        dt = ImageDraw.Draw(img)
+        tf = brand_font(int(min(w, h) * 0.022), 600)
+        dt.text((int(w * 0.04), int(min(w, h) * 0.035)), tag.upper(), font=tf, fill=(255, 255, 255, 150))
     if text:
         d = ImageDraw.Draw(img)
         size = int(w * (0.075 if h > w else 0.045))
@@ -78,7 +83,10 @@ def render_scene(script, scene: dict, duration: float, out: Path) -> dict:
     enc = load_config("video")["encode"]
     fade = min(0.25, duration / 4)
     work = ROOT / "production" / "scenes" / script.id
-    overlay = text_overlay(scene.get("on_screen", ""), w, h, work / f"text{scene['n']:02d}.png")
+    tags = {"procedural": "Animated illustration", "ai_reconstruction": "AI reconstruction",
+            "stock_illustrative": "Illustrative footage"}
+    overlay = text_overlay(scene.get("on_screen", ""), w, h, work / f"text{scene['n']:02d}.png",
+                           tags.get(scene.get("media_type")) if scene.get("role", "process") == "process" else None)
     media = scene.get("media")
     placeholder = False
     if media and media.startswith("procedural:"):

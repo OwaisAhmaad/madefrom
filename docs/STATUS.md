@@ -29,6 +29,9 @@ Last updated: 2026-12-08. Built and tested in a Linux sandbox; not yet run on Ow
 
 ## Sample video status
 
+Dual format (Dec 2026): `chocolate-short` (47 s, 9:16, 15 of 20 stages) and `chocolate-documentary` (16:9, all 20 stages, ~6 min) are built from `research/topics/chocolate.json` (13 sources). Visuals are original animated illustrations, tagged on screen and in the description; real licensed footage can replace any scene through its `media` field (priority: real footage > licensed > public domain > 3D > AI > procedural).
+
+
 The chocolate Short now passes all QC checks: scenes 1-9 are original animated motion graphics (automation/visuals/motion.py, media_type 'procedural'), narrated by Kokoro, with burned-in captions. Swap any scene for a real Flow clip later by changing its `media` path.
 
 ## Honest limits of $0

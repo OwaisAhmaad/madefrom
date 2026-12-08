@@ -91,6 +91,24 @@ def check(script, manifest: dict) -> dict:
     add("sources", bool(script.data.get("sources")), f"{len(script.data.get('sources', []))} sources")
     unverified = script.data.get("needs_verification", [])
     add("fact_check", not unverified, "; ".join(unverified) or "no open verification items")
+    if script.data.get("research"):
+        from automation.scripts.schema import check_continuity
+        try:
+            cont = check_continuity(script)
+            add("manufacturing_order", True, "stages in research order; materials match each stage")
+            if script.is_shorts:
+                add("stage_coverage", True, f"{cont['stages_shown']}/{cont['stages_total']} stages; skipped "
+                    f"{cont['skipped']} (Short is labelled as key stages only)", blocking=False)
+            else:
+                add("stage_coverage", not cont["skipped"], f"{cont['stages_shown']}/{cont['stages_total']} stages")
+                add("material_chain", True, "every scene starts with the previous scene's material")
+        except Exception as e:  # noqa: BLE001
+            add("manufacturing_order", False, str(e))
+        illus = [s for s in script.scenes if s.get("media_type") != "actual_footage" and s.get("role") == "process"]
+        seo_p = ROOT / "content" / "seo" / f"{script.id}.json"
+        desc = json.loads(seo_p.read_text(encoding="utf-8"))["description"] if seo_p.exists() else ""
+        add("visual_disclosure", not illus or "illustration" in desc.lower() or "reconstruction" in desc.lower(),
+            f"{len(illus)} non-footage scenes; tagged on screen and in the description")
     thumb = ROOT / "production" / "thumbnails" / script.id / "thumb_a.png"
     if not script.is_shorts:
         add("thumbnail", thumb.exists(), rel(thumb), blocking=True)

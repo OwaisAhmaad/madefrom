@@ -4,9 +4,12 @@
   python -m automation.cli sfx                generate original sound effects + music bed
   python -m automation.cli voice-download     download Piper voice (run on your PC)
   python -m automation.cli voice-test         render 3 sample narrations to compare voices
-  python -m automation.cli produce day01-chocolate [--force] [--engine espeak-ng]
-  python -m automation.cli approve day01-chocolate --by Owais [--at "2026-12-10 06:00"]
-  python -m automation.cli upload day01-chocolate
+  python -m automation.cli create-short chocolate          9:16 Short from content/scripts/chocolate-short.json
+  python -m automation.cli create-documentary chocolate    16:9 documentary from chocolate-documentary.json
+  python -m automation.cli create-both chocolate
+  python -m automation.cli produce <script-id> [--force] [--engine kokoro]
+  python -m automation.cli approve chocolate-short --by Owais [--at "2026-12-10 06:00"]
+  python -m automation.cli upload chocolate-short
   python -m automation.cli report             weekly analytics (needs YouTube API)
 """
 from __future__ import annotations
@@ -30,6 +33,12 @@ def main(argv: list[str] | None = None) -> int:
     pr.add_argument("script")
     pr.add_argument("--force", action="store_true")
     pr.add_argument("--engine", choices=["kokoro", "piper", "espeak-ng"])
+    cs = sub.add_parser("create-short", help="render <topic>-short (9:16, 1080x1920)")
+    cs.add_argument("topic")
+    cdoc = sub.add_parser("create-documentary", help="render <topic>-documentary (16:9, 1920x1080)")
+    cdoc.add_argument("topic")
+    cb = sub.add_parser("create-both", help="render both formats for one topic")
+    cb.add_argument("topic")
     apv = sub.add_parser("approve")
     apv.add_argument("script")
     apv.add_argument("--by", required=True)
@@ -64,6 +73,13 @@ def main(argv: list[str] | None = None) -> int:
         job = run_job(a.script, force=a.force, engine=a.engine)
         print(json.dumps({k: v.get("status") for k, v in job["steps"].items()}, indent=2))
         print("READY FOR REVIEW" if job.get("ready_for_review") else "NOT READY - see qc.json")
+    elif a.cmd in ("create-short", "create-documentary", "create-both"):
+        from automation.pipeline import run_job
+        kinds = {"create-short": ["short"], "create-documentary": ["documentary"],
+                 "create-both": ["short", "documentary"]}[a.cmd]
+        for k in kinds:
+            job = run_job(f"{a.topic}-{k}", force=True)
+            print(f"{a.topic}-{k}:", "READY FOR REVIEW" if job.get("ready_for_review") else "NOT READY - see qc.json")
     elif a.cmd == "approve":
         from automation.youtube.upload import approve
         print(approve(a.script, a.by, a.at, a.privacy))

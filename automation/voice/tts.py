@@ -70,7 +70,8 @@ def _piper_ready(cfg: dict) -> bool:
     return model.exists() and model.with_suffix(".onnx.json").exists()
 
 
-def synthesize(text: str, out_wav: Path, engine: str | None = None, voice: str | None = None) -> Path:
+def synthesize(text: str, out_wav: Path, engine: str | None = None, voice: str | None = None,
+               speed: float | None = None) -> Path:
     cfg = load_config("voice")
     engine = engine or available_engine()
     out_wav.parent.mkdir(parents=True, exist_ok=True)
@@ -79,7 +80,7 @@ def synthesize(text: str, out_wav: Path, engine: str | None = None, voice: str |
         k = cfg["kokoro"]
         v = voice or k["voice"]
         lang = k["candidates"].get(v, k["lang"])
-        audio, sr = _kokoro().create(text, voice=v, speed=k["speed"], lang=lang)
+        audio, sr = _kokoro().create(text, voice=v, speed=speed or k["speed"], lang=lang)
         sf.write(str(out_wav), audio, sr)
     elif engine == "piper":
         model = ROOT / cfg["piper"]["model"]
@@ -115,9 +116,11 @@ def voice_scenes(script, engine: str | None = None) -> dict:
     for s in script.scenes:
         wav = out_dir / f"scene{s['n']:02d}.wav"
         if s.get("narration"):
-            synthesize(s["narration"], wav, engine)
+            speed = None if script.is_shorts else cfg.get("kokoro", {}).get("speed_long")
+            synthesize(s["narration"], wav, engine, speed=speed)
             speech = wav_seconds(wav)
-            need = speech + cfg["pad_seconds_after_scene"]
+            pad = cfg["pad_seconds_after_scene"] if script.is_shorts else cfg.get("pad_seconds_long", 1.4)
+            need = speech + pad
             if need > s["duration"]:
                 log.info("scene %s: duration %.2fs -> %.2fs to fit narration", s["n"], s["duration"], need)
                 s["duration"] = round(need, 2)

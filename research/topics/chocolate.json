@@ -1,0 +1,328 @@
+{
+  "topic": "chocolate",
+  "title": "How Chocolate Is Made",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Cocoa bean - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cocoa_bean",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "S2",
+      "title": "Chocolate - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Chocolate",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "S3",
+      "title": "Conching - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Conching",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "S4",
+      "title": "How Dark Chocolate Is Processed - IFT Food Technology",
+      "url": "https://www.ift.org/food-technology-magazine/how-dark-chocolate-is-processed",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "S5",
+      "title": "Cocoa/Cocoa beans - Transport Information Service (GDV)",
+      "url": "https://www.tis-gdv.de/?p=4059",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "S6",
+      "title": "Trading and Shipping cocoa beans - ICCO",
+      "url": "https://icco.org/?p=300",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "S7",
+      "title": "From Pod to Palate, p.3: Drying and Cleaning - The Nibble",
+      "url": "https://www.thenibble.com/REVIEWS/MAIN/CHOCOLATE/from-pod2-3.asp",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "S8",
+      "title": "From beans to chocolate tablets - Buhler",
+      "url": "https://www.buhlergroup.com/global/en/process-chains/from_beans-to-chocolate-tablets-.html",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "S9",
+      "title": "Chocolate process diagrams - Blommer",
+      "url": "https://www.blommer.com/_documents/Blommer-chocolate-process-diagrams-020117.pdf",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "S10",
+      "title": "Chocolate handling instructions (cooling tunnels) - CQC",
+      "url": "https://www.webstaurantstore.com/documents/pdf/cqc_chocolate_handling_instructions.pdf",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "S11",
+      "title": "US patent 6406732, Enhanced confectionery molding",
+      "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6406732",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "S12",
+      "title": "Lessons from Chocolate Processing - IFT Food Technology",
+      "url": "https://www.ift.org/food-technology-magazine/lessons-from-chocolate-processing",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "S13",
+      "title": "Yield, Harvest, Handling and Storage of Cacao - Wikifarmer",
+      "url": "https://wikifarmer.com/?p=138694",
+      "accessed": "2026-12-08"
+    }
+  ],
+  "stages": [
+    {
+      "id": "farming",
+      "name": "Cocoa farming",
+      "start_material": "cocoa tree",
+      "end_material": "ripe pods on the tree",
+      "sources": [
+        "S13"
+      ],
+      "notes": "Pods ripen to deep yellow for most varieties (S13); colour varies by variety. About 880 dried beans make 1 kg of cocoa (S13).",
+      "important": true
+    },
+    {
+      "id": "harvest",
+      "name": "Harvesting",
+      "start_material": "ripe pods on the tree",
+      "end_material": "harvested pods",
+      "sources": [
+        "S1"
+      ],
+      "notes": "Pods are cut by hand with blades.",
+      "important": true
+    },
+    {
+      "id": "pod_opening",
+      "name": "Opening pods",
+      "start_material": "harvested pods",
+      "end_material": "wet beans in white pulp",
+      "sources": [
+        "S1"
+      ],
+      "notes": "Each pod holds roughly 30-40 beans (S1).",
+      "important": true
+    },
+    {
+      "id": "fermentation",
+      "name": "Fermentation",
+      "start_material": "wet beans in white pulp",
+      "end_material": "fermented beans",
+      "sources": [
+        "S4",
+        "S1"
+      ],
+      "notes": "5-7 days in heaps or wooden boxes (S4); often covered with banana leaves (S1).",
+      "important": true
+    },
+    {
+      "id": "drying",
+      "name": "Drying",
+      "start_material": "fermented beans",
+      "end_material": "dried beans",
+      "sources": [
+        "S4"
+      ],
+      "notes": "Sun-dried on mats or in driers to about 6-7% moisture (S4). Dried to 6-7% moisture before bagging (S4).",
+      "important": true
+    },
+    {
+      "id": "transport",
+      "name": "Bagging and shipping",
+      "start_material": "dried beans",
+      "end_material": "sacks of beans at the factory",
+      "sources": [
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "notes": "Jute or sisal bags of usually 60-65 kg (S5); bulk shipping is also common (S6). Bulk shipping can be up to one third cheaper than bags (S6).",
+      "important": true
+    },
+    {
+      "id": "cleaning",
+      "name": "Cleaning and sorting",
+      "start_material": "sacks of beans at the factory",
+      "end_material": "clean beans",
+      "sources": [
+        "S7",
+        "S8",
+        "S12"
+      ],
+      "notes": "Inspected, sorted and cleaned of impurities on arrival (S7, S8). Beans from one or several origins are blended by recipe before roasting (S12).",
+      "important": true
+    },
+    {
+      "id": "roasting",
+      "name": "Roasting",
+      "start_material": "clean beans",
+      "end_material": "roasted beans",
+      "sources": [
+        "S4",
+        "S12"
+      ],
+      "notes": "105-150 C, typically 20-30 min (S4). Some makers roast nibs instead of whole beans (S12). Roasting dries beans to about 2% moisture and loosens shells (S4).",
+      "important": true
+    },
+    {
+      "id": "winnowing",
+      "name": "Cracking and winnowing",
+      "start_material": "roasted beans",
+      "end_material": "cocoa nibs (shells removed)",
+      "sources": [
+        "S4",
+        "S8"
+      ],
+      "notes": "Fan blows shells away; nibs about 53% cocoa butter (S4). Crushing and winnowing significantly affect yield (S8).",
+      "important": true
+    },
+    {
+      "id": "grinding",
+      "name": "Grinding",
+      "start_material": "cocoa nibs (shells removed)",
+      "end_material": "chocolate liquor",
+      "sources": [
+        "S4",
+        "S9"
+      ],
+      "notes": "Friction heat melts the cocoa butter; result is chocolate liquor (S4, S9). Some liquor is pressed into cocoa butter and powder (S9).",
+      "important": true
+    },
+    {
+      "id": "mixing",
+      "name": "Mixing",
+      "start_material": "chocolate liquor",
+      "end_material": "chocolate paste",
+      "sources": [
+        "S9",
+        "S8"
+      ],
+      "notes": "Liquor + sugar + cocoa butter, + milk for milk chocolate (S9). Automated batch dosing (S8).",
+      "important": true
+    },
+    {
+      "id": "refining",
+      "name": "Refining",
+      "start_material": "chocolate paste",
+      "end_material": "refined chocolate flakes",
+      "sources": [
+        "S4",
+        "S8"
+      ],
+      "notes": "Roll refiners (often five-roll) grind particles to about 0.025 mm (S4, S8). Two-stage refining with a final five-roll refiner (S8).",
+      "important": true
+    },
+    {
+      "id": "conching",
+      "name": "Conching",
+      "start_material": "refined chocolate flakes",
+      "end_material": "smooth liquid chocolate",
+      "sources": [
+        "S3",
+        "S4"
+      ],
+      "notes": "Hours to days depending on equipment (S3); removes unwanted volatiles. As little as ~6 h for lower grades, ~72-78 h for high quality (S3).",
+      "important": true
+    },
+    {
+      "id": "tempering",
+      "name": "Tempering",
+      "start_material": "smooth liquid chocolate",
+      "end_material": "tempered chocolate",
+      "sources": [
+        "S4",
+        "S2"
+      ],
+      "notes": "Dark chocolate example: heat to 45 C, cool to about 27 C, reheat to 31 C (S4). Temperatures differ for milk/white chocolate.",
+      "important": true
+    },
+    {
+      "id": "molding",
+      "name": "Molding",
+      "start_material": "tempered chocolate",
+      "end_material": "filled molds",
+      "sources": [
+        "S2",
+        "S11",
+        "S10"
+      ],
+      "notes": "Deposited into molds, vibrated to level and remove air bubbles (S11). Tempered chocolate is pumped to the molding hopper (S10).",
+      "important": true
+    },
+    {
+      "id": "cooling",
+      "name": "Cooling",
+      "start_material": "filled molds",
+      "end_material": "set chocolate in molds",
+      "sources": [
+        "S10"
+      ],
+      "notes": "Cooling tunnels, typically 3+ zones with low-humidity air (S10). Warmer exit zone prevents condensation (S10).",
+      "important": true
+    },
+    {
+      "id": "demolding",
+      "name": "Demolding",
+      "start_material": "set chocolate in molds",
+      "end_material": "chocolate bars",
+      "sources": [
+        "S11",
+        "S10"
+      ],
+      "notes": "Mold inverted and struck to release the bar (S11). Properly cooled chocolate releases easily and keeps its gloss (S10).",
+      "important": true
+    },
+    {
+      "id": "inspection",
+      "name": "Quality inspection",
+      "start_material": "chocolate bars",
+      "end_material": "approved bars",
+      "sources": [],
+      "notes": "General practice; specific check methods vary by factory - kept generic in narration, no specific machine claimed.",
+      "important": true
+    },
+    {
+      "id": "packaging",
+      "name": "Wrapping",
+      "start_material": "approved bars",
+      "end_material": "wrapped bars",
+      "sources": [],
+      "notes": "General practice; kept generic.",
+      "important": true
+    },
+    {
+      "id": "boxing",
+      "name": "Packing into boxes",
+      "start_material": "wrapped bars",
+      "end_material": "boxed chocolate ready to ship",
+      "sources": [],
+      "notes": "General practice; kept generic.",
+      "important": true
+    }
+  ],
+  "variations": [
+    "Some makers roast nibs instead of whole beans (S12).",
+    "Alkalization (dutching) is optional (S4).",
+    "Beans may ship in bulk instead of jute bags (S6)."
+  ],
+  "continuity_bible": {
+    "raw_material": "Forastero-style cocoa: yellow-orange pods, purple-brown wet beans, dark brown dried beans",
+    "product": "Generic dark chocolate bar, 3x4 segments, no brand; wrapper orange with dark band",
+    "factory": "Stainless steel machines, dark warm-lit hall, material always flows left to right",
+    "lighting": "Warm amber key light, dark background, soft glow on the active machine",
+    "palette": "Chocolate browns, steel greys, MadeFrom orange accent",
+    "visual_type": "Animated illustration (procedural). Not real footage; labelled on screen."
+  }
+}

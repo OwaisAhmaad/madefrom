@@ -11,7 +11,7 @@
     "height": 1080,
     "fps": 30,
     "max_seconds": 900,
-    "min_seconds": 120
+    "min_seconds": 300
   },
   "encode": {
     "vcodec": "libx264",
