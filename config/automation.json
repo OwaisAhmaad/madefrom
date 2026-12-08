@@ -1,0 +1,11 @@
+{
+  "require_manual_approval": true,
+  "default_privacy": "private",
+  "publish_timezone": "Asia/Karachi",
+  "default_publish_local_time": "06:00",
+  "youtube_category_id": "27",
+  "made_for_kids": false,
+  "contains_synthetic_media": true,
+  "max_retries_per_step": 2,
+  "external_spend_usd": 0
+}

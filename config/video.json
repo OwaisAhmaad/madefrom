@@ -1,0 +1,46 @@
+{
+  "shorts": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60,
+    "min_seconds": 15
+  },
+  "long": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "max_seconds": 900,
+    "min_seconds": 120
+  },
+  "encode": {
+    "vcodec": "libx264",
+    "preset": "veryfast",
+    "crf": 20,
+    "pix_fmt": "yuv420p",
+    "acodec": "aac",
+    "audio_bitrate": "192k",
+    "audio_rate": 48000
+  },
+  "audio": {
+    "target_lufs": -14,
+    "true_peak": -1.5,
+    "music_volume_db": -22,
+    "sfx_volume_db": -10
+  },
+  "subtitles": {
+    "font": "Montserrat",
+    "size_shorts": 64,
+    "size_long": 44,
+    "primary_color": "#FFFFFF",
+    "highlight_color": "#F28C28",
+    "outline_px": 4,
+    "margin_bottom_shorts": 520,
+    "margin_bottom_long": 90,
+    "max_chars_per_line": 26
+  },
+  "transitions": {
+    "type": "fade",
+    "duration": 0.3
+  }
+}

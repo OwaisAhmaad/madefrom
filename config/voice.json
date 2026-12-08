@@ -1,0 +1,21 @@
+{
+  "engine": "piper",
+  "fallback_engine": "espeak-ng",
+  "piper": {
+    "model": "models/piper/en_US-ryan-high.onnx",
+    "candidates": [
+      "en_US-ryan-high",
+      "en_US-lessac-high",
+      "en_GB-alan-medium"
+    ],
+    "length_scale": 1.0,
+    "sentence_silence": 0.25
+  },
+  "espeak-ng": {
+    "voice": "en-us",
+    "speed_wpm": 165,
+    "note": "Robotic quality. Use only for pipeline tests, never for published videos."
+  },
+  "sample_rate": 22050,
+  "pad_seconds_after_scene": 0.35
+}

@@ -1,0 +1,27 @@
+{
+  "name": "MadeFrom",
+  "handle": "@madefrom",
+  "handle_alternatives": ["@madefrom.ai", "@madefromzero", "@itsmadefrom"],
+  "tagline": "Everything has a beginning.",
+  "promise": "You use these products every day. But have you ever wondered how they're made?",
+  "colors": {
+    "background": "#0E0E10",
+    "surface": "#1A1A1E",
+    "primary": "#F28C28",
+    "primary_dark": "#C96A12",
+    "text": "#FFFFFF",
+    "text_muted": "#B8B8BE",
+    "accent_steel": "#7A8794"
+  },
+  "fonts": {
+    "display": "assets/fonts/Montserrat-Variable.ttf",
+    "display_family": "Montserrat",
+    "license": "SIL Open Font License 1.1 (assets/fonts/Montserrat-OFL.txt)"
+  },
+  "watermark": {
+    "file": "assets/branding/watermark.png",
+    "opacity": 0.55,
+    "position": "top-right",
+    "margin_px": 48
+  }
+}

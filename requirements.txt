@@ -1,0 +1,15 @@
+# Core (all free / open source)
+Pillow>=10.0
+numpy>=1.26
+# Voice: Piper TTS (MIT). Voices download separately; check each MODEL_CARD license.
+piper-tts>=1.2
+# Optional: word-level subtitle alignment (downloads a Whisper model once, ~150 MB)
+faster-whisper>=1.0
+# Dashboard
+streamlit>=1.35
+# Official YouTube Data + Analytics APIs (free quota)
+google-api-python-client>=2.130
+google-auth-oauthlib>=1.2
+google-auth-httplib2>=0.2
+# Tests
+pytest>=8.0
