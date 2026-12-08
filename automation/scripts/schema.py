@@ -82,7 +82,11 @@ def validate(script: Script) -> None:
         src = s["source"]
         if src not in source_ids and src not in ("hook", "brand"):
             raise ScriptError(f"scene {s['n']}: source '{src}' not in sources list")
-        if s.get("media") and not (ROOT / s["media"]).exists():
+        if s.get("media", "") and s["media"].startswith("procedural:"):
+            from automation.visuals.motion import ANIMATIONS
+            if s["media"].split(":", 1)[1] not in ANIMATIONS:
+                raise ScriptError(f"scene {s['n']}: unknown animation {s['media']}")
+        elif s.get("media") and not (ROOT / s["media"]).exists():
             script.warnings.append(f"scene {s['n']}: media file not found: {s['media']}")
         if not s.get("media"):
             script.warnings.append(f"scene {s['n']}: no media yet - a placeholder card will be rendered")

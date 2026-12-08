@@ -81,7 +81,12 @@ def render_scene(script, scene: dict, duration: float, out: Path) -> dict:
     overlay = text_overlay(scene.get("on_screen", ""), w, h, work / f"text{scene['n']:02d}.png")
     media = scene.get("media")
     placeholder = False
-    if media:
+    if media and media.startswith("procedural:"):
+        from automation.visuals.motion import render as render_motion
+        src = render_motion(media.split(":", 1)[1], duration, w, h, fps,
+                            work / f"motion{scene['n']:02d}.mp4", seed=scene["n"])
+        kind = "video"
+    elif media:
         src = ROOT / media
         if not src.exists():
             raise FileNotFoundError(f"scene {scene['n']}: media not found: {media}")

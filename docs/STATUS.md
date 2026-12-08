@@ -27,9 +27,9 @@ Last updated: 2026-12-08. Built and tested in a Linux sandbox; not yet run on Ow
 - `pc_audit.ps1` and `setup_windows.ps1`: written for Windows 10/11, not yet run on your PC.
 - faster-whisper alignment (optional).
 
-## Why the sample video cannot be published
+## Sample video status
 
-QC now fails on one check only: scenes 1-9 are placeholder cards. Voice (Kokoro) and fact checks pass (conching and milk wording verified against Wikipedia).
+The chocolate Short now passes all QC checks: scenes 1-9 are original animated motion graphics (automation/visuals/motion.py, media_type 'procedural'), narrated by Kokoro, with burned-in captions. Swap any scene for a real Flow clip later by changing its `media` path.
 
 ## Honest limits of $0
 

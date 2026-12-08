@@ -30,12 +30,12 @@
   },
   "subtitles": {
     "font": "Montserrat",
-    "size_shorts": 64,
+    "size_shorts": 70,
     "size_long": 44,
     "primary_color": "#FFFFFF",
     "highlight_color": "#F28C28",
-    "outline_px": 4,
-    "margin_bottom_shorts": 520,
+    "outline_px": 5,
+    "margin_bottom_shorts": 470,
     "margin_bottom_long": 90,
     "max_chars_per_line": 26
   },

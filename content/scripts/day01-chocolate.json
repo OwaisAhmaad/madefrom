@@ -52,8 +52,8 @@
       "sfx": "snap",
       "transition": "cut",
       "source": "hook",
-      "media": null,
-      "media_type": "ai_reconstruction"
+      "media": "procedural:hook_snap",
+      "media_type": "procedural"
     },
     {
       "n": 2,
@@ -69,8 +69,8 @@
       "sfx": "chop",
       "transition": "fade",
       "source": "S1",
-      "media": null,
-      "media_type": "ai_reconstruction"
+      "media": "procedural:pod_tree",
+      "media_type": "procedural"
     },
     {
       "n": 3,
@@ -86,8 +86,8 @@
       "sfx": "wet_crack",
       "transition": "fade",
       "source": "S1",
-      "media": null,
-      "media_type": "ai_reconstruction"
+      "media": "procedural:pod_open",
+      "media_type": "procedural"
     },
     {
       "n": 4,
@@ -103,8 +103,8 @@
       "sfx": "rustle",
       "transition": "fade",
       "source": "S1",
-      "media": null,
-      "media_type": "ai_reconstruction"
+      "media": "procedural:ferment",
+      "media_type": "procedural"
     },
     {
       "n": 5,
@@ -120,8 +120,8 @@
       "sfx": "rake",
       "transition": "fade",
       "source": "S1",
-      "media": null,
-      "media_type": "ai_reconstruction"
+      "media": "procedural:drying",
+      "media_type": "procedural"
     },
     {
       "n": 6,
@@ -137,8 +137,8 @@
       "sfx": "roast",
       "transition": "fade",
       "source": "S1",
-      "media": null,
-      "media_type": "ai_reconstruction"
+      "media": "procedural:roasting",
+      "media_type": "procedural"
     },
     {
       "n": 7,
@@ -154,8 +154,8 @@
       "sfx": "grind",
       "transition": "fade",
       "source": "S1",
-      "media": null,
-      "media_type": "ai_reconstruction"
+      "media": "procedural:winnow_grind",
+      "media_type": "procedural"
     },
     {
       "n": 8,
@@ -171,8 +171,8 @@
       "sfx": "churn",
       "transition": "fade",
       "source": "S3",
-      "media": null,
-      "media_type": "ai_reconstruction"
+      "media": "procedural:conche",
+      "media_type": "procedural"
     },
     {
       "n": 9,
@@ -188,8 +188,8 @@
       "sfx": "pour",
       "transition": "fade",
       "source": "S2",
-      "media": null,
-      "media_type": "ai_reconstruction"
+      "media": "procedural:mold_pour",
+      "media_type": "procedural"
     },
     {
       "n": 10,

@@ -40,7 +40,7 @@ script JSON -> voice (Piper) -> scene clips (your Flow clips / licensed stock / 
 
 ## Adding real visuals to a script
 
-Each scene in `content/scripts/<id>.json` has a `prompt` for Google Flow and a `media` field. Generate the clip, save it to `production/images/<id>/`, then set `media` to that path and `media_type` to one of `ai_reconstruction`, `stock_illustrative`, `actual_footage` or `procedural`. Scenes without media render as red **PLACEHOLDER** cards, and QC will not pass until every scene has real media.
+Each scene in `content/scripts/<id>.json` has a `prompt` for Google Flow and a `media` field. Generate the clip, save it to `production/images/<id>/`, then set `media` to that path and `media_type` to one of `ai_reconstruction`, `stock_illustrative`, `actual_footage` or `procedural`. Use `procedural:<animation>` (hook_snap, pod_tree, pod_open, ferment, drying, roasting, winnow_grind, conche, mold_pour) for built-in animated graphics. Scenes without media render as red **PLACEHOLDER** cards, and QC will not pass until every scene has real media.
 
 ## Project map
 
