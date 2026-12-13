@@ -1,0 +1,97 @@
+{
+  "format": "shorts",
+  "visual_tag": "AI-generated visuals",
+  "highlight": [
+    "thin",
+    "starch",
+    "golden",
+    "seasoning",
+    "millimeters"
+  ],
+  "canva": {
+    "clip1": "https://www.canva.com/V/VAHdoX5vQN8",
+    "clip2": "https://www.canva.com/V/VAHdovrDak8"
+  },
+  "clips": [
+    {
+      "file": "production/footage/potato-chips-short/clip1.mp4",
+      "seconds": 15,
+      "narration": [
+        [
+          0.3,
+          "Every potato chip starts as one of these."
+        ],
+        [
+          3.3,
+          "Machines scrub off the dirt and peel away the skin."
+        ],
+        [
+          8.3,
+          "Then a spinning slicer cuts them thin,"
+        ],
+        [
+          11.6,
+          "just one to two millimeters thick."
+        ]
+      ]
+    },
+    {
+      "file": "production/footage/potato-chips-short/clip2.mp4",
+      "seconds": 15,
+      "narration": [
+        [
+          0.3,
+          "The slices are rinsed to wash off loose starch,"
+        ],
+        [
+          3.3,
+          "then fried at 175 to 190 degrees Celsius."
+        ],
+        [
+          8.3,
+          "Out come golden chips, crisp and almost dry,"
+        ],
+        [
+          12.0,
+          "tossed with salt and seasoning."
+        ]
+      ]
+    }
+  ],
+  "end_hold": {
+    "seconds": 3.2,
+    "narration": [
+      [
+        0.1,
+        "Next: how they're sorted and bagged. Follow MadeFrom."
+      ]
+    ]
+  },
+  "pending_clip3": {
+    "seconds": 15,
+    "shots": [
+      "sorter 0-3",
+      "weigher 3-8",
+      "bagging 8-12",
+      "box 12-15"
+    ],
+    "narration": [
+      [
+        0.3,
+        "A camera spots dark chips. Air blasts them out."
+      ],
+      [
+        3.3,
+        "The rest are weighed into bags filled with nitrogen,"
+      ],
+      [
+        8.3,
+        "which keeps the oil from going stale, and cushions the chips."
+      ],
+      [
+        12.0,
+        "Follow MadeFrom for the full story."
+      ]
+    ]
+  }
+}

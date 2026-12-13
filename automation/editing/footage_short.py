@@ -1,0 +1,152 @@
+"""Assemble a video from real or AI-generated footage clips (e.g. Canva, Flow,
+licensed stock) with one narrator voice, timed subtitles, ducked ambience,
+a music bed, watermark and a disclosure tag.
+
+Plan file (content/scripts/<id>.plan.json):
+{
+  "format": "shorts" | "long",
+  "visual_tag": "AI-generated visuals",
+  "clips": [{"file": "production/footage/<id>/clip1.mp4", "seconds": 15,
+             "narration": [[start_s, "line"], ...]}, ...],
+  "end_hold": {"seconds": 3.0, "narration": [[0.2, "Follow MadeFrom..."]]}
+}
+Run:  python -m automation.editing.footage_short <id> [--voice af_heart]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import soundfile as sf
+
+from automation.common import ROOT, duration, get_logger, load_config, rel, run
+from automation.subtitles.subs import _chunks, write_ass, write_srt
+from automation.visuals.scenes import text_overlay
+
+log = get_logger("footage")
+
+
+def build(plan_id: str, voice: str = "af_heart", speed: float = 1.0) -> Path:
+    from automation.voice.tts import _kokoro
+
+    plan = json.loads((ROOT / "content" / "scripts" / f"{plan_id}.plan.json").read_text(encoding="utf-8"))
+    shorts = plan.get("format", "shorts") == "shorts"
+    vcfg = load_config("video")
+    spec = vcfg["shorts" if shorts else "long"]
+    W, H, fps = spec["width"], spec["height"], spec["fps"]
+    enc, a = vcfg["encode"], vcfg["audio"]
+    work = ROOT / "production" / "renders" / plan_id
+    work.mkdir(parents=True, exist_ok=True)
+
+    # 1. timeline: clip offsets + narration lines at absolute times
+    t0, lines, clips = 0.0, [], []
+    for c in plan["clips"]:
+        f = ROOT / c["file"]
+        if not f.exists():
+            raise FileNotFoundError(f"missing clip {c['file']}")
+        dur = min(duration(f), c.get("seconds", 999))
+        clips.append((f, dur))
+        lines += [(t0 + s, txt) for s, txt in c["narration"]]
+        t0 += dur
+    hold = plan.get("end_hold", {})
+    hold_s = hold.get("seconds", 0.0)
+    lines += [(t0 + s, txt) for s, txt in hold.get("narration", [])]
+    total = t0 + hold_s
+
+    # 2. voice: one narrator for every line
+    k = _kokoro()
+    vdir = ROOT / "production" / "audio" / plan_id
+    vdir.mkdir(parents=True, exist_ok=True)
+    voiced = []
+    for i, (start, txt) in enumerate(lines):
+        audio, sr = k.create(txt, voice=voice, speed=speed, lang="en-gb" if voice.startswith("b") else "en-us")
+        p = vdir / f"line{i:02d}_{voice}.wav"
+        sf.write(p, audio, sr)
+        voiced.append((start, txt, p, len(audio) / sr))
+    for (s1, t1, _, d1), (s2, _, _, _) in zip(voiced, voiced[1:]):
+        if s1 + d1 > s2 + 0.05:
+            log.warning("line overlaps the next by %.2fs: %s", s1 + d1 - s2, t1)
+
+    # 3. picture: scale each clip to the frame (cover), light sharpen, concat, hold the last frame
+    parts = []
+    for i, (f, dur) in enumerate(clips):
+        out = work / f"part{i}.mp4"
+        run(["ffmpeg", "-y", "-v", "error", "-i", rel(f), "-t", f"{dur:.3f}",
+             "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},"
+                    f"unsharp=5:5:0.6,fps={fps},format={enc['pix_fmt']}",
+             "-c:v", enc["vcodec"], "-preset", enc["preset"], "-crf", "18",
+             "-c:a", "aac", "-ar", str(enc["audio_rate"]), "-ac", "2", rel(out)], log, cwd=ROOT)
+        parts.append(out)
+    lst = work / "parts.txt"
+    lst.write_text("".join(f"file '{p.resolve().as_posix()}'\n" for p in parts), encoding="utf-8")
+    joined = work / "joined.mp4"
+    run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", rel(lst), "-c", "copy", rel(joined)], log, cwd=ROOT)
+
+    # 4. subtitles from the exact narration and measured line lengths
+    cues = []
+    for start, txt, _, d in voiced:
+        chunks = _chunks(txt, vcfg["subtitles"]["max_chars_per_line"])
+        words = sum(len(c.split()) for c in chunks)
+        cur = start
+        for c in chunks:
+            dd = d * len(c.split()) / words
+            cues.append((cur, cur + dd, c))
+            cur += dd
+    srt = write_srt(cues, ROOT / "production" / "subtitles" / f"{plan_id}.srt")
+    ass = write_ass(cues, ROOT / "production" / "subtitles" / f"{plan_id}.ass", W, H,
+                    set(plan.get("highlight", [])))
+
+    # 5. overlay: disclosure tag (top-left) + brand watermark
+    tag = text_overlay("", W, H, work / "tag.png", plan.get("visual_tag", "AI-generated visuals"))
+    brand = load_config("brand")
+    wm = ROOT / brand["watermark"]["file"]
+    wm_w = int(W * (0.26 if shorts else 0.14))
+    music = ROOT / "assets" / "music" / "madefrom_ambient_bed.wav"
+
+    # 6. audio: narration (voice chain) + clip ambience ducked under it + music bed, loudness-normalised
+    inputs = ["-i", rel(joined), "-i", rel(tag), "-i", rel(wm), "-stream_loop", "-1", "-i", rel(music)]
+    fc, vlabels = [], []
+    for i, (start, _, p, _) in enumerate(voiced):
+        inputs += ["-i", rel(p)]
+        ms = int(start * 1000)
+        fc.append(f"[{4 + i}:a]aresample=48000,aformat=channel_layouts=mono,adelay={ms}|{ms}[v{i}]")
+        vlabels.append(f"[v{i}]")
+    fc.append(f"{''.join(vlabels)}amix=inputs={len(vlabels)}:normalize=0,apad=whole_dur={total:.3f},"
+              "highpass=f=75,equalizer=f=3500:t=q:w=1.5:g=2,"
+              "acompressor=threshold=-20dB:ratio=3:attack=8:release=150:makeup=3,"
+              "aecho=0.85:0.6:40:0.07,asplit=2[voice][vkey]")
+    fc.append(f"[0:a]aresample=48000,aformat=channel_layouts=mono,apad=whole_dur={total:.3f},volume=-6dB[amb]")
+    fc.append("[vkey]asplit=2[k1][k2]")
+    fc.append("[amb][k1]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=350[ambd]")
+    fc.append(f"[3:a]aresample=48000,aformat=channel_layouts=mono,atrim=0:{total:.3f},volume={a['music_volume_db'] - 2}dB,"
+              f"afade=t=in:d=1,afade=t=out:st={max(0, total - 2):.3f}:d=2[mus]")
+    fc.append("[mus][k2]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=400[musd]")
+    fc.append(f"[voice][ambd][musd]amix=inputs=3:normalize=0:duration=first,"
+              f"loudnorm=I={a['target_lufs']}:TP={a['true_peak']}:LRA=11,aresample=48000[aout]")
+    # picture: hold last frame for the end card, overlays, burned subtitles
+    fc.append(f"[0:v]tpad=stop_mode=clone:stop_duration={hold_s:.3f}[vh]")
+    fc.append(f"[2:v]scale={wm_w}:-1,format=rgba,colorchannelmixer=aa={brand['watermark']['opacity']}[wm]")
+    fc.append(f"[vh][1:v]overlay=0:0[vt];[vt][wm]overlay=W-w-{brand['watermark']['margin_px']}:{brand['watermark']['margin_px']}[vw]")
+    fc.append(f"[vw]subtitles={rel(ass)}:fontsdir=assets/fonts,format={enc['pix_fmt']}[vout]")
+    out_dir = ROOT / "output" / ("shorts" if shorts else "long-form")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    final = out_dir / f"{plan_id}.mp4"
+    run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(fc),
+         "-map", "[vout]", "-map", "[aout]", "-t", f"{total:.3f}", "-r", str(fps),
+         "-c:v", enc["vcodec"], "-preset", enc["preset"], "-crf", "18", "-pix_fmt", enc["pix_fmt"],
+         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", rel(final)], log, cwd=ROOT)
+    manifest = {"id": plan_id, "final": rel(final), "duration": duration(final), "voice": f"kokoro:{voice}",
+                "clips": [rel(f) for f, _ in clips], "srt": rel(srt), "lines": [(round(s, 2), t) for s, t, _, _ in voiced]}
+    (work / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    log.info("footage video: %s (%.1fs)", rel(final), manifest["duration"])
+    return final
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("plan")
+    ap.add_argument("--voice", default="af_heart")
+    ap.add_argument("--speed", type=float, default=1.0)
+    x = ap.parse_args()
+    build(x.plan, x.voice, x.speed)

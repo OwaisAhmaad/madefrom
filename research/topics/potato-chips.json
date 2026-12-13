@@ -1,0 +1,183 @@
+{
+  "topic": "potato-chips",
+  "title": "How Potato Chips Are Made",
+  "sources": [
+    {
+      "id": "P1",
+      "title": "How Potato Crisps Are Made - Alibaba Spice Basics",
+      "url": "https://spice.alibaba.com/spice-basics/how-are-potato-crisps-made",
+      "accessed": "2026-12-13"
+    },
+    {
+      "id": "P2",
+      "title": "Potato Chip - Encyclopedia.com (How Products Are Made)",
+      "url": "https://encyclopedia.com/manufacturing/news-wires-white-papers-and-books/potato-chip",
+      "accessed": "2026-12-13"
+    },
+    {
+      "id": "P3",
+      "title": "How Snyder of Berlin makes potato chips - TribLive",
+      "url": "https://archive.triblive.com/news/how-snyder-of-berlin-makes-potato-chips/",
+      "accessed": "2026-12-13"
+    },
+    {
+      "id": "P4",
+      "title": "Potato chips - PotatoPro",
+      "url": "https://www.potatopro.com/zh-hans/about/%E9%A9%AC%E9%93%83%E8%96%AF%E8%96%AF%E7%89%87",
+      "accessed": "2026-12-13"
+    },
+    {
+      "id": "P5",
+      "title": "US10548341B2 Potato chip - Google Patents",
+      "url": "https://patents.google.com/patent/US10548341",
+      "accessed": "2026-12-13"
+    },
+    {
+      "id": "P6",
+      "title": "Why chip bags are half full (nitrogen) - NBC Los Angeles",
+      "url": "https://www.nbclosangeles.com/news/national-international/chips-and-air-why-your-favorite-snacks-are-always-half-full/3106832/",
+      "accessed": "2026-12-13"
+    },
+    {
+      "id": "P7",
+      "title": "Why are potato chip bags always half-empty - Mental Floss",
+      "url": "https://www.mentalfloss.com/article/51993/why-are-potato-chip-bags-always-half-empty",
+      "accessed": "2026-12-13"
+    },
+    {
+      "id": "P8",
+      "title": "Potato snacks manufacturing - SlideShare",
+      "url": "https://www.slideshare.net/Zainabsadiq14/potato-snacks-manufacturing",
+      "accessed": "2026-12-13"
+    }
+  ],
+  "stages": [
+    {
+      "id": "washing",
+      "name": "Washing",
+      "start_material": "raw potatoes",
+      "end_material": "clean potatoes",
+      "sources": [
+        "P1",
+        "P2"
+      ],
+      "notes": "Rotating drum washers remove dirt (P1).",
+      "important": true
+    },
+    {
+      "id": "peeling",
+      "name": "Peeling",
+      "start_material": "clean potatoes",
+      "end_material": "peeled potatoes",
+      "sources": [
+        "P4"
+      ],
+      "notes": "Abrasive rollers, steam or enzymatic peeling (P4).",
+      "important": true
+    },
+    {
+      "id": "slicing",
+      "name": "Slicing",
+      "start_material": "peeled potatoes",
+      "end_material": "raw slices",
+      "sources": [
+        "P1",
+        "P8"
+      ],
+      "notes": "0.04-0.08 inch (about 1-2 mm) slices (P1); centrifugal slicing heads (P8).",
+      "important": true
+    },
+    {
+      "id": "rinsing",
+      "name": "Rinsing slices",
+      "start_material": "raw slices",
+      "end_material": "rinsed slices",
+      "sources": [
+        "P5",
+        "P8"
+      ],
+      "notes": "Slices washed to remove surface starch before frying (P5, P8).",
+      "important": true
+    },
+    {
+      "id": "frying",
+      "name": "Frying",
+      "start_material": "rinsed slices",
+      "end_material": "fried chips",
+      "sources": [
+        "P1",
+        "P5"
+      ],
+      "notes": "350-375 F (175-190 C) oil for 2-5 min (P1); fried to about 1-2% moisture (P5).",
+      "important": true
+    },
+    {
+      "id": "seasoning",
+      "name": "Salting and seasoning",
+      "start_material": "fried chips",
+      "end_material": "seasoned chips",
+      "sources": [
+        "P2",
+        "P3"
+      ],
+      "notes": "Drum with powdered seasonings (P2); salter (P3).",
+      "important": true
+    },
+    {
+      "id": "sorting",
+      "name": "Optical sorting",
+      "start_material": "seasoned chips",
+      "end_material": "approved chips",
+      "sources": [
+        "P3"
+      ],
+      "notes": "Optical sorter discards defects and discoloration (P3).",
+      "important": true
+    },
+    {
+      "id": "weighing",
+      "name": "Weighing",
+      "start_material": "approved chips",
+      "end_material": "weighed portions",
+      "sources": [
+        "P2"
+      ],
+      "notes": "Pre-set weight measured (P2).",
+      "important": true
+    },
+    {
+      "id": "bagging",
+      "name": "Bagging with nitrogen",
+      "start_material": "weighed portions",
+      "end_material": "sealed bags",
+      "sources": [
+        "P1",
+        "P6",
+        "P7"
+      ],
+      "notes": "Nitrogen-flushed bags (P1); nitrogen is inert, oxygen would turn the oil rancid (P6); cushion against crushing (P7).",
+      "important": true
+    },
+    {
+      "id": "boxing",
+      "name": "Packing into cases",
+      "start_material": "sealed bags",
+      "end_material": "boxed bags ready to ship",
+      "sources": [],
+      "notes": "General practice; kept generic.",
+      "important": true
+    }
+  ],
+  "variations": [
+    "Peeling may use abrasive rollers, steam or enzymes (P4).",
+    "Kettle-style chips are batch fried at different temperatures."
+  ],
+  "continuity_bible": {
+    "raw_material": "Medium oval potatoes, light brown skins, pale cream-yellow flesh",
+    "product": "Thin round golden chips, unbranded silver bag",
+    "factory": "Stainless steel line, cool white light, material flows left to right",
+    "lighting": "Cool white overhead light, warm highlights on oil and chips",
+    "palette": "Steel, potato cream, golden chip, silver bag",
+    "visual_type": "AI-generated reconstruction (Canva), labelled on screen and in the description"
+  }
+}
