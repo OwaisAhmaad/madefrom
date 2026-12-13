@@ -45,8 +45,9 @@ def build(plan_id: str, voice: str = "af_heart", speed: float = 1.0) -> Path:
         f = ROOT / c["file"]
         if not f.exists():
             raise FileNotFoundError(f"missing clip {c['file']}")
-        dur = min(duration(f), c.get("seconds", 999))
-        clips.append((f, dur))
+        sp = c.get("speed", 1.0)  # <1 = slow motion (frames interpolated)
+        dur = min(duration(f), c.get("seconds", 999)) / sp
+        clips.append((f, dur, sp))
         lines += [(t0 + s, txt) for s, txt in c["narration"]]
         t0 += dur
     hold = plan.get("end_hold", {})
@@ -70,10 +71,12 @@ def build(plan_id: str, voice: str = "af_heart", speed: float = 1.0) -> Path:
 
     # 3. picture: scale each clip to the frame (cover), light sharpen, concat, hold the last frame
     parts = []
-    for i, (f, dur) in enumerate(clips):
+    for i, (f, dur, sp) in enumerate(clips):
         out = work / f"part{i}.mp4"
-        run(["ffmpeg", "-y", "-v", "error", "-i", rel(f), "-t", f"{dur:.3f}",
-             "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},"
+        slow = "" if sp == 1.0 else f"setpts=PTS/{sp},minterpolate=fps={fps}:mi_mode=mci:mc_mode=aobmc:vsbmc=1,"
+        atempo = [] if sp == 1.0 else ["-af", f"atempo={sp}"]
+        run(["ffmpeg", "-y", "-v", "error", "-i", rel(f), *atempo, "-t", f"{dur:.3f}",
+             "-vf", f"{slow}scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},"
                     f"unsharp=5:5:0.6,fps={fps},format={enc['pix_fmt']}",
              "-c:v", enc["vcodec"], "-preset", enc["preset"], "-crf", "18",
              "-c:a", "aac", "-ar", str(enc["audio_rate"]), "-ac", "2", rel(out)], log, cwd=ROOT)
@@ -137,7 +140,7 @@ def build(plan_id: str, voice: str = "af_heart", speed: float = 1.0) -> Path:
          "-c:v", enc["vcodec"], "-preset", enc["preset"], "-crf", "18", "-pix_fmt", enc["pix_fmt"],
          "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", rel(final)], log, cwd=ROOT)
     manifest = {"id": plan_id, "final": rel(final), "duration": duration(final), "voice": f"kokoro:{voice}",
-                "clips": [rel(f) for f, _ in clips], "srt": rel(srt), "lines": [(round(s, 2), t) for s, t, _, _ in voiced]}
+                "clips": [rel(f) for f, _, _ in clips], "srt": rel(srt), "lines": [(round(s, 2), t) for s, t, _, _ in voiced]}
     (work / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     log.info("footage video: %s (%.1fs)", rel(final), manifest["duration"])
     return final

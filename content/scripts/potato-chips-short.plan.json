@@ -2,11 +2,13 @@
   "format": "shorts",
   "visual_tag": "AI-generated visuals",
   "highlight": [
-    "thin",
     "starch",
     "golden",
     "seasoning",
-    "millimeters"
+    "millimeters",
+    "peel",
+    "fried",
+    "rinsed"
   ],
   "canva": {
     "clip1": "https://www.canva.com/V/VAHdoX5vQN8",
@@ -18,52 +20,54 @@
       "seconds": 15,
       "narration": [
         [
-          0.3,
-          "Every potato chip starts as one of these."
+          0.2,
+          "Every chip begins as a raw potato, washed in a spinning drum."
         ],
         [
-          3.3,
-          "Machines scrub off the dirt and peel away the skin."
-        ],
-        [
-          8.3,
-          "Then a spinning slicer cuts them thin,"
+          4.5,
+          "Rough rollers scrub away the dirt and peel off the skin. Some factories use steam instead."
         ],
         [
           11.6,
-          "just one to two millimeters thick."
+          "Next, a spinning slicer throws each potato against sharp blades,"
+        ],
+        [
+          17.3,
+          "cutting slices just one to two millimeters thick."
         ]
-      ]
+      ],
+      "speed": 0.7
     },
     {
       "file": "production/footage/potato-chips-short/clip2.mp4",
       "seconds": 15,
       "narration": [
         [
-          0.3,
-          "The slices are rinsed to wash off loose starch,"
+          0.25,
+          "The slices are rinsed to wash away loose starch."
         ],
         [
-          3.3,
-          "then fried at 175 to 190 degrees Celsius."
+          4.4,
+          "Then they're fried at about 175 to 190 degrees Celsius, for two to five minutes."
         ],
         [
-          8.3,
-          "Out come golden chips, crisp and almost dry,"
+          11.6,
+          "The water inside boils away, and out come golden, crispy chips."
         ],
         [
-          12.0,
-          "tossed with salt and seasoning."
+          17.3,
+          "A turning drum tosses them with salt and seasoning."
         ]
-      ]
+      ],
+      "speed": 0.7
     }
   ],
   "end_hold": {
-    "seconds": 3.2,
+    "seconds": 3.6,
     "narration": [
       [
-        0.1,
-        "Next: how they're sorted and bagged. Follow MadeFrom."
+        0.15,
+        "Next time: how they're sorted and bagged. Follow MadeFrom."
       ]
     ]
   },
