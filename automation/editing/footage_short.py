@@ -27,6 +27,36 @@ from automation.visuals.scenes import text_overlay
 log = get_logger("footage")
 
 
+def _title_png(plan: dict, W: int, H: int, out: Path) -> Path:
+    """Big headline lines (+ optional accent line) on a transparent full-frame PNG."""
+    from PIL import Image, ImageDraw, ImageFilter
+    from automation.common import brand_font
+
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d, sd = ImageDraw.Draw(img), ImageDraw.Draw(shadow)
+    shorts = H > W
+    size = int(W * (0.088 if shorts else 0.05))
+    y = int(H * plan.get("title_y", 0.115 if shorts else 0.70))
+    rows = [(t, size, (255, 255, 255, 255)) for t in plan["title"]]
+    if plan.get("title_accent"):
+        rows.append((plan["title_accent"], int(size * 0.62), (242, 140, 40, 255)))
+    for text, sz, col in rows:
+        f = brand_font(sz, 800)
+        while d.textlength(text, font=f) > W * 0.9 and sz > 20:
+            sz -= 2
+            f = brand_font(sz, 800)
+        w = d.textlength(text, font=f)
+        x = (W - w) / 2 if shorts else int(W * 0.06)
+        sd.text((x + 4, y + 5), text, font=f, fill=(0, 0, 0, 200))
+        d.text((x, y), text, font=f, fill=col, stroke_width=max(2, sz // 22), stroke_fill=(0, 0, 0, 255))
+        y += int(sz * 1.18)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(6))
+    shadow.alpha_composite(img)
+    shadow.save(out)
+    return out
+
+
 def build(plan_id: str, voice: str = "af_heart", speed: float = 1.0) -> Path:
     from automation.voice.tts import _kokoro
 
@@ -75,9 +105,17 @@ def build(plan_id: str, voice: str = "af_heart", speed: float = 1.0) -> Path:
         out = work / f"part{i}.mp4"
         slow = "" if sp == 1.0 else f"setpts=PTS/{sp},minterpolate=fps={fps}:mi_mode=mci:mc_mode=aobmc:vsbmc=1,"
         atempo = [] if sp == 1.0 else ["-af", f"atempo={sp}"]
+        if plan.get("frame") == "fit_blur":
+            # whole landscape shot, sharp, centred over a blurred, darkened copy of itself
+            fy = int(H * plan.get("fit_y", 0.31))
+            vf = (f"{slow}split=2[bg][fg];"
+                  f"[bg]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:3,eq=brightness=-0.12:saturation=0.9[b];"
+                  f"[fg]scale={W}:-2:flags=lanczos,unsharp=5:5:0.6[f];[b][f]overlay=0:{fy},fps={fps},format={enc['pix_fmt']}")
+        else:
+            vf = (f"{slow}scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},"
+                  f"unsharp=5:5:0.6,fps={fps},format={enc['pix_fmt']}")
         run(["ffmpeg", "-y", "-v", "error", "-i", rel(f), *atempo, "-t", f"{dur:.3f}",
-             "-vf", f"{slow}scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},"
-                    f"unsharp=5:5:0.6,fps={fps},format={enc['pix_fmt']}",
+             "-filter_complex" if "split" in vf else "-vf", vf,
              "-c:v", enc["vcodec"], "-preset", enc["preset"], "-crf", "18",
              "-c:a", "aac", "-ar", str(enc["audio_rate"]), "-ac", "2", rel(out)], log, cwd=ROOT)
         parts.append(out)
@@ -106,6 +144,7 @@ def build(plan_id: str, voice: str = "af_heart", speed: float = 1.0) -> Path:
     wm = ROOT / brand["watermark"]["file"]
     wm_w = int(W * (0.26 if shorts else 0.14))
     music = ROOT / "assets" / "music" / "madefrom_ambient_bed.wav"
+    title_png = _title_png(plan, W, H, work / "title.png") if plan.get("title") else None
 
     # 6. audio: narration (voice chain) + clip ambience ducked under it + music bed, loudness-normalised
     inputs = ["-i", rel(joined), "-i", rel(tag), "-i", rel(wm), "-stream_loop", "-1", "-i", rel(music)]
@@ -131,13 +170,22 @@ def build(plan_id: str, voice: str = "af_heart", speed: float = 1.0) -> Path:
     fc.append(f"[0:v]tpad=stop_mode=clone:stop_duration={hold_s:.3f}[vh]")
     fc.append(f"[2:v]scale={wm_w}:-1,format=rgba,colorchannelmixer=aa={brand['watermark']['opacity']}[wm]")
     fc.append(f"[vh][1:v]overlay=0:0[vt];[vt][wm]overlay=W-w-{brand['watermark']['margin_px']}:{brand['watermark']['margin_px']}[vw]")
-    fc.append(f"[vw]subtitles={rel(ass)}:fontsdir=assets/fonts,format={enc['pix_fmt']}[vout]")
+    if title_png:
+        inputs += ["-i", rel(title_png)]
+        ti = 4 + len(voiced)
+        until = plan.get("title_until")
+        en = "" if until is None else f":enable='lte(t,{until})'"
+        fc.append(f"[vw][{ti}:v]overlay=0:0{en}[vw2]")
+        vw = "vw2"
+    else:
+        vw = "vw"
+    fc.append(f"[{vw}]subtitles={rel(ass)}:fontsdir=assets/fonts,format={enc['pix_fmt']}[vout]")
     out_dir = ROOT / "output" / ("shorts" if shorts else "long-form")
     out_dir.mkdir(parents=True, exist_ok=True)
     final = out_dir / f"{plan_id}.mp4"
     run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(fc),
          "-map", "[vout]", "-map", "[aout]", "-t", f"{total:.3f}", "-r", str(fps),
-         "-c:v", enc["vcodec"], "-preset", enc["preset"], "-crf", "18", "-pix_fmt", enc["pix_fmt"],
+         "-c:v", enc["vcodec"], "-preset", enc["preset"], "-crf", str(plan.get("crf", 18)), "-pix_fmt", enc["pix_fmt"],
          "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", rel(final)], log, cwd=ROOT)
     manifest = {"id": plan_id, "final": rel(final), "duration": duration(final), "voice": f"kokoro:{voice}",
                 "clips": [rel(f) for f, _, _ in clips], "srt": rel(srt), "lines": [(round(s, 2), t) for s, t, _, _ in voiced]}

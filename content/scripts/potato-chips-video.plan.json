@@ -1,0 +1,176 @@
+{
+ "format": "long",
+ "visual_tag": "AI-generated visuals",
+ "title": [
+  "HOW POTATO CHIPS",
+  "ARE MADE"
+ ],
+ "title_accent": "FROM FIELD TO BAG",
+ "title_y": 0.12,
+ "title_until": 6.5,
+ "highlight": [
+  "field",
+  "harvester",
+  "washed",
+  "skins",
+  "millimeters",
+  "starch",
+  "fryer",
+  "crunchy",
+  "burnt",
+  "flavor",
+  "nitrogen",
+  "trucks"
+ ],
+ "source": "Google Flow (Veo 3.1 Lite), project Dec 14 - 13:18",
+ "clips": [
+  {
+   "file": "production/footage/potato-flow/slowL-01.mp4",
+   "narration": [
+    [
+     0.3,
+     "Every bag of potato chips starts here, in a field. Let's follow the potatoes all the way to the bag."
+    ],
+    [
+     8.7,
+     "A harvester digs them up, shakes off loose soil and lifts them onto its belt."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/potato-flow/slowL-02.mp4",
+   "narration": [
+    [
+     0.3,
+     "At the factory, trucks tip tons of potatoes into a steel hopper."
+    ],
+    [
+     5.8,
+     "Conveyor belts carry them down the line, and stones and damaged potatoes are picked out."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/potato-flow/slowL-03.mp4",
+   "narration": [
+    [
+     0.3,
+     "First, they're washed in a rotating drum to remove the dirt from the farm."
+    ],
+    [
+     6.4,
+     "Then rough, spinning rollers rub off the skins. Some factories use steam instead."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/potato-flow/slowL-04.mp4",
+   "narration": [
+    [
+     0.3,
+     "A centrifugal slicer spins each potato against sharp blades, cutting slices just one to two millimeters thick."
+    ],
+    [
+     9.0,
+     "The slices are rinsed to wash off surface starch, so they don't stick together."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/potato-flow/slowL-05.mp4",
+   "narration": [
+    [
+     0.3,
+     "Next comes the fryer: a long bath of oil at about 175 to 190 degrees Celsius."
+    ],
+    [
+     8.4,
+     "Paddles keep the slices moving, and in two to five minutes most of their water boils away."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/potato-flow/slowL-06.mp4",
+   "narration": [
+    [
+     0.3,
+     "What comes out has only about one or two percent moisture left. That's what makes a chip crunchy."
+    ],
+    [
+     8.6,
+     "Extra oil drips off on a mesh belt as the chips move on."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/potato-flow/slowL-07.mp4",
+   "narration": [
+    [
+     0.3,
+     "On many lines, cameras then inspect every single chip."
+    ],
+    [
+     4.8,
+     "When one is too dark or burnt, a quick puff of air blows it off the belt."
+    ],
+    [
+     11.6,
+     "Only the good chips move on."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/potato-flow/slowL-08.mp4",
+   "narration": [
+    [
+     0.3,
+     "Now the flavor. The chips tumble inside a turning drum while salt and seasoning fall over them."
+    ],
+    [
+     8.0,
+     "The drum keeps turning, so every chip gets an even coat."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/potato-flow/slowL-09.mp4",
+   "narration": [
+    [
+     0.3,
+     "A multihead weigher drops exactly the right amount of chips for each bag."
+    ],
+    [
+     6.4,
+     "The bagging machine forms the bag, fills it, flushes it with nitrogen and seals it shut."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/potato-flow/slowL-10.mp4",
+   "narration": [
+    [
+     0.3,
+     "That puffy bag is mostly nitrogen. It keeps the oil from going stale and cushions the chips."
+    ],
+    [
+     8.6,
+     "Finally, the bags are boxed, stacked on pallets and loaded onto trucks for the shops."
+    ]
+   ]
+  }
+ ],
+ "end_hold": {
+  "seconds": 8.0,
+  "narration": [
+   [
+    0.3,
+    "From a dusty field to a crunchy snack. That's how potato chips are made."
+   ],
+   [
+    6.0,
+    "Follow MadeFrom for more."
+   ]
+  ]
+ },
+ "crf": 22
+}

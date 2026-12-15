@@ -1,0 +1,96 @@
+{
+ "format": "shorts",
+ "frame": "fit_blur",
+ "fit_y": 0.31,
+ "visual_tag": "AI-generated visuals",
+ "title": [
+  "HOW POTATO CHIPS",
+  "ARE MADE"
+ ],
+ "title_accent": "PART 1 \u00b7 FIELD TO FRYER",
+ "highlight": [
+  "chip",
+  "harvester",
+  "skins",
+  "millimeters",
+  "starch",
+  "oil",
+  "burnt",
+  "seasoning",
+  "nitrogen",
+  "stores"
+ ],
+ "clips": [
+  {
+   "file": "production/footage/potato-flow/slowS-01.mp4",
+   "narration": [
+    [
+     0.2,
+     "This is how a potato becomes a chip."
+    ],
+    [
+     3.6,
+     "A harvester pulls them from the soil and onto its belt."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/potato-flow/slowS-02.mp4",
+   "narration": [
+    [
+     0.2,
+     "At the factory, trucks tip tons of potatoes into a hopper."
+    ],
+    [
+     5.4,
+     "Belts carry them down the line."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/potato-flow/slowS-03.mp4",
+   "narration": [
+    [
+     0.2,
+     "First they're washed in a spinning drum, then rough rollers rub off the skins."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/potato-flow/slowS-04.mp4",
+   "narration": [
+    [
+     0.2,
+     "A slicer cuts them one to two millimeters thin,"
+    ],
+    [
+     5.2,
+     "and the slices are rinsed to remove starch."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/potato-flow/slowS-05.mp4",
+   "narration": [
+    [
+     0.2,
+     "Then into hot oil, about 175 to 190 degrees Celsius."
+    ],
+    [
+     6.4,
+     "In minutes, almost all the water boils away."
+    ]
+   ]
+  }
+ ],
+ "end_hold": {
+  "seconds": 3.2,
+  "narration": [
+   [
+    0.2,
+    "Part two: sorting, flavor and the bag."
+   ]
+  ]
+ },
+ "crf": 21
+}

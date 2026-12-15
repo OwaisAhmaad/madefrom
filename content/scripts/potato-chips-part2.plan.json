@@ -1,0 +1,96 @@
+{
+ "format": "shorts",
+ "frame": "fit_blur",
+ "fit_y": 0.31,
+ "visual_tag": "AI-generated visuals",
+ "title": [
+  "HOW POTATO CHIPS",
+  "ARE MADE"
+ ],
+ "title_accent": "PART 2 \u00b7 FRYER TO BAG",
+ "highlight": [
+  "chip",
+  "harvester",
+  "skins",
+  "millimeters",
+  "starch",
+  "oil",
+  "burnt",
+  "seasoning",
+  "nitrogen",
+  "stores"
+ ],
+ "clips": [
+  {
+   "file": "production/footage/potato-flow/slowS-06.mp4",
+   "narration": [
+    [
+     0.2,
+     "Part two. Golden chips leave the fryer,"
+    ],
+    [
+     3.8,
+     "and extra oil drips away on a mesh belt."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/potato-flow/slowS-07.mp4",
+   "narration": [
+    [
+     0.2,
+     "Cameras check every chip, and a puff of air blows the burnt ones away."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/potato-flow/slowS-08.mp4",
+   "narration": [
+    [
+     0.2,
+     "In a turning drum, salt and seasoning coat every chip."
+    ],
+    [
+     4.6,
+     "That's where all the flavor comes from."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/potato-flow/slowS-09.mp4",
+   "narration": [
+    [
+     0.2,
+     "A multihead weigher measures each portion,"
+    ],
+    [
+     3.6,
+     "then the bag is filled with chips and nitrogen, and sealed."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/potato-flow/slowS-10.mp4",
+   "narration": [
+    [
+     0.2,
+     "The nitrogen keeps chips fresh and stops them breaking."
+    ],
+    [
+     5.2,
+     "Then they're boxed and shipped to stores."
+    ]
+   ]
+  }
+ ],
+ "end_hold": {
+  "seconds": 3.2,
+  "narration": [
+   [
+    0.2,
+    "Follow MadeFrom for more."
+   ]
+  ]
+ },
+ "crf": 21
+}

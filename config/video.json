@@ -31,7 +31,7 @@
   "subtitles": {
     "font": "Montserrat",
     "size_shorts": 70,
-    "size_long": 44,
+    "size_long": 60,
     "primary_color": "#FFFFFF",
     "highlight_color": "#F28C28",
     "outline_px": 5,
