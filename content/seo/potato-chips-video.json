@@ -15,5 +15,11 @@
   "madefrom",
   "snack factory",
   "food processing"
- ]
+ ],
+ "youtube": {
+  "url": "https://youtu.be/7uOOx-IMsyI",
+  "published": "2026-12-15",
+  "visibility": "public",
+  "altered_content": true
+ }
 }
