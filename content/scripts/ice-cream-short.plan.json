@@ -1,0 +1,95 @@
+{
+ "format": "shorts",
+ "frame": "fit_blur",
+ "fit_y": 0.31,
+ "visual_tag": "AI-generated visuals",
+ "crf": 21,
+ "title": [
+  "HOW ICE CREAM",
+  "IS MADE"
+ ],
+ "title_accent": "FROM MILK TO SCOOP",
+ "highlight": [
+  "milk",
+  "sugar",
+  "pasteurized",
+  "homogenized",
+  "freezer",
+  "air",
+  "minus",
+  "forty",
+  "chocolate"
+ ],
+ "clips": [
+  {
+   "file": "production/footage/ice-flow/slowS-01.mp4",
+   "narration": [
+    [
+     0.2,
+     "This is how ice cream is made."
+    ],
+    [
+     2.9,
+     "Milk, cream and sugar are blended into one smooth mix."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/ice-flow/slowS-02.mp4",
+   "narration": [
+    [
+     0.2,
+     "It's heated to kill bacteria, then rests in cold tanks for hours."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/ice-flow/slowS-03.mp4",
+   "narration": [
+    [
+     0.2,
+     "A freezer whips in air while it freezes,"
+    ],
+    [
+     4.0,
+     "and chocolate chips drop in."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/ice-flow/slowS-04.mp4",
+   "narration": [
+    [
+     0.2,
+     "It's swirled into cones and tubs,"
+    ],
+    [
+     3.4,
+     "then sealed."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/ice-flow/slowS-05.mp4",
+   "narration": [
+    [
+     0.2,
+     "A tunnel at minus forty freezes it solid,"
+    ],
+    [
+     4.4,
+     "and it's boxed for the shops."
+    ]
+   ]
+  }
+ ],
+ "end_hold": {
+  "seconds": 3.0,
+  "narration": [
+   [
+    0.2,
+    "Follow MadeFrom for more."
+   ]
+  ]
+ }
+}

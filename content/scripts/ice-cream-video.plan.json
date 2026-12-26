@@ -1,0 +1,103 @@
+{
+ "format": "long",
+ "visual_tag": "AI-generated visuals",
+ "crf": 22,
+ "title": [
+  "HOW ICE CREAM",
+  "IS MADE"
+ ],
+ "title_accent": "FROM MILK TO SCOOP",
+ "title_y": 0.12,
+ "title_until": 6.0,
+ "highlight": [
+  "milk",
+  "sugar",
+  "pasteurized",
+  "homogenized",
+  "freezer",
+  "air",
+  "minus",
+  "forty",
+  "chocolate"
+ ],
+ "clips": [
+  {
+   "file": "production/footage/ice-flow/slowL-01.mp4",
+   "narration": [
+    [
+     0.3,
+     "Every scoop of ice cream starts as milk, cream and sugar."
+    ],
+    [
+     4.6,
+     "In a big steel tank they're blended with a little stabilizer into one smooth liquid called the mix."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/ice-flow/slowL-02.mp4",
+   "narration": [
+    [
+     0.3,
+     "The mix is pasteurized at about 80 degrees Celsius, then homogenized, breaking the fat into tiny droplets."
+    ],
+    [
+     8.6,
+     "Then it rests in chilled tanks for at least four hours."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/ice-flow/slowL-03.mp4",
+   "narration": [
+    [
+     0.3,
+     "Now the continuous freezer. It freezes the mix and whips in air at the same time."
+    ],
+    [
+     6.6,
+     "It comes out soft, at about minus five degrees, and a feeder adds the chocolate chips."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/ice-flow/slowL-04.mp4",
+   "narration": [
+    [
+     0.3,
+     "Filling machines swirl the soft ice cream into cones and tubs, and seal each one."
+    ],
+    [
+     6.4,
+     "That whipped-in air is what keeps ice cream light and scoopable."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/ice-flow/slowL-05.mp4",
+   "narration": [
+    [
+     0.3,
+     "Next, a hardening tunnel as cold as minus forty degrees freezes it solid."
+    ],
+    [
+     6.4,
+     "Finally it's boxed and stored in giant freezers, ready to ship to the shops."
+    ]
+   ]
+  }
+ ],
+ "end_hold": {
+  "seconds": 6.0,
+  "narration": [
+   [
+    0.3,
+    "From milk to a frozen scoop. That's how ice cream is made."
+   ],
+   [
+    4.4,
+    "Follow MadeFrom for more."
+   ]
+  ]
+ }
+}
