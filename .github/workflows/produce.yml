@@ -1,0 +1,65 @@
+# MadeFrom autopilot: push a job file -> GitHub's free runner renders the video + Shorts + thumbnails,
+# attaches them to a GitHub Release for review, and uploads to YouTube only if the job says "publish": true.
+name: produce
+on:
+  push:
+    branches: [main]
+    paths: ["jobs/*.json"]
+  workflow_dispatch:
+    inputs:
+      job: {description: "job id (jobs/<id>.json)", required: true}
+permissions:
+  contents: write
+concurrency: {group: produce, cancel-in-progress: false}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2, lfs: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - name: System packages
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng fonts-dejavu-core > /dev/null
+      - name: Python packages
+        run: pip install -q pillow numpy kokoro-onnx soundfile google-api-python-client google-auth
+      - name: Kokoro voice model (cached)
+        uses: actions/cache@v4
+        with: {path: models/kokoro, key: kokoro-v1.0}
+      - run: python -m automation.cli voice-download
+      - name: Which job
+        id: which
+        run: |
+          if [ -n "${{ github.event.inputs.job }}" ]; then echo "ids=${{ github.event.inputs.job }}" >> $GITHUB_OUTPUT
+          else echo "ids=$(git diff --name-only HEAD~1 HEAD -- 'jobs/*.json' | xargs -rn1 basename | sed 's/\.json$//' | tr '\n' ' ')" >> $GITHUB_OUTPUT; fi
+      - name: Render
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: for id in ${{ steps.which.outputs.ids }}; do python -m automation.editing.auto_video jobs/$id.json; done
+      - name: Attach files to a release for review
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          for id in ${{ steps.which.outputs.ids }}; do
+            tag="job-$id"; gh release delete "$tag" -y --cleanup-tag 2>/dev/null || true
+            gh release create "$tag" output/jobs/$id/result.json output/long-form/$id-video.mp4 output/shorts/$id-part*.mp4 output/jobs/$id/*.png \
+              --title "Review: $id" --notes "Rendered by run ${{ github.run_id }}. Set \"publish\": true in jobs/$id.json after approval." --prerelease
+          done
+      - name: Upload to YouTube (only approved jobs)
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          for id in ${{ steps.which.outputs.ids }}; do
+            if python -c "import json,sys; sys.exit(0 if json.load(open('jobs/$id.json')).get('publish') else 1)"; then
+              [ -n "$YT_REFRESH_TOKEN" ] || { echo "publish requested but YouTube secrets are missing"; exit 1; }
+              python -m automation.youtube.ci_upload $id
+            fi
+          done
+      - name: Save licenses + published links
+        run: |
+          git config user.name "madefrom-bot"; git config user.email "actions@users.noreply.github.com"
+          git add content/licenses content/published content/scripts 2>/dev/null || true
+          git diff --cached --quiet || { git commit -m "autopilot: ${{ steps.which.outputs.ids }} [skip ci]"; git pull --rebase -q; git push; }

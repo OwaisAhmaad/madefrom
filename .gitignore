@@ -17,3 +17,5 @@ content/approvals/
 *.tmp
 .DS_Store
 Thumbs.db
+client_secret*.json
+scripts/client_secret.json

@@ -1,0 +1,320 @@
+{
+ "id": "ice-cream",
+ "topic": "How Ice Cream Is Made",
+ "voice": "am_michael",
+ "title_accent": "FROM FARM TO FREEZER",
+ "highlight": [
+  "farm",
+  "milk",
+  "sugar",
+  "pasteurized",
+  "homogenized",
+  "creamy",
+  "ageing",
+  "freezer",
+  "air",
+  "hardening",
+  "minus"
+ ],
+ "thumb": {
+  "left": "MILK",
+  "right": "ICE CREAM",
+  "scenes": [
+   4,
+   17
+  ],
+  "tag": "INSIDE THE FACTORY"
+ },
+ "outro": "Follow MadeFrom to see how everything begins.",
+ "seo": {
+  "title": "How Ice Cream Is Made in a Factory 🍦 From Farm to Freezer",
+  "intro": "How does fresh milk become ice cream? Follow every step: blending the mix, pasteurizing at about 80 °C, homogenizing, ageing for 4+ hours, the continuous freezer that whips in air at about −5 °C, adding chips and swirls, filling, and hardening at −40 °C.",
+  "tags": [
+   "how ice cream is made",
+   "ice cream factory",
+   "how its made",
+   "ice cream production",
+   "ice cream",
+   "food factory",
+   "factory process",
+   "manufacturing process",
+   "dairy factory",
+   "made from",
+   "madefrom",
+   "food processing"
+  ],
+  "sources": [
+   "Ice cream, Encyclopedia of Chemical Engineering Equipment (University of Michigan): encyclopedia.che.engin.umich.edu/ice-cream",
+   "Ice Cream Technology e-book, University of Guelph: books.lib.uoguelph.ca/icecreamtechnologyebook",
+   "Dairy Processing Handbook, Chapter 21 Ice cream (Tetra Pak)",
+   "Production of Ice Cream, Teagasc: teagasc.ie",
+   "US Patent 10588329, ice cream production apparatus"
+  ]
+ },
+ "scenes": [
+  {
+   "text": "Every scoop of ice cream starts on a dairy farm. Let's follow it from fresh milk all the way to the freezer aisle.",
+   "query": "dairy cows farm",
+   "alt": [
+    "cows milking"
+   ],
+   "short": "Every scoop of ice cream starts on a dairy farm.",
+   "chapter": "From the farm"
+  },
+  {
+   "text": "Each morning, cows are milked, and the fresh milk is chilled right away to keep it safe until it's collected.",
+   "query": "milking cows machine",
+   "alt": [
+    "milk farm tank"
+   ]
+  },
+  {
+   "text": "Refrigerated tanker trucks carry the cold milk to the ice cream plant, where it's pumped into big stainless steel tanks.",
+   "query": "milk tanker truck",
+   "alt": [
+    "truck highway tank"
+   ],
+   "short": "Tanker trucks bring the cold milk to the factory.",
+   "chapter": "Arriving at the plant"
+  },
+  {
+   "text": "Before it's used, the milk is tested in a lab for fat content, bacteria and antibiotics. A load that fails is rejected.",
+   "query": "laboratory milk test",
+   "alt": [
+    "food laboratory testing"
+   ],
+   "chapter": "Testing the milk"
+  },
+  {
+   "text": "Ice cream is mostly water, but the rest is what makes it taste good: milk fat from cream, milk solids, and sugar.",
+   "query": "pouring milk",
+   "alt": [
+    "cream pouring"
+   ],
+   "short": "It's milk, cream and sugar...",
+   "chapter": "The recipe"
+  },
+  {
+   "text": "Small amounts of stabilizers and emulsifiers go in too. They help the ice cream stay smooth and stop it from melting into a puddle too quickly.",
+   "query": "sugar pouring",
+   "alt": [
+    "baking ingredients flour sugar"
+   ],
+   "short": "plus a little stabilizer for smoothness."
+  },
+  {
+   "text": "All of it is blended in a large mixing tank until it forms one smooth liquid. Factories call it the ice cream mix.",
+   "query": "industrial mixer tank",
+   "alt": [
+    "factory stainless steel tank"
+   ],
+   "short": "Everything is blended into one smooth mix.",
+   "chapter": "Blending the mix"
+  },
+  {
+   "text": "Next, the mix is pasteurized. In a continuous system it's heated to around 80 degrees Celsius for less than a minute, which kills harmful bacteria.",
+   "query": "dairy factory pipes",
+   "alt": [
+    "factory pipes steam"
+   ],
+   "short": "It's heated to about 80 degrees to kill bacteria,",
+   "chapter": "Pasteurizing"
+  },
+  {
+   "text": "Then it's quickly cooled again. Plate heat exchangers do both jobs, passing hot and cold liquids past each other through thin steel plates.",
+   "query": "heat exchanger factory",
+   "alt": [
+    "industrial machinery factory"
+   ],
+   "short": "then cooled fast."
+  },
+  {
+   "text": "Now the mix is homogenized. It's forced through a tiny gap at high pressure, which breaks the fat into droplets smaller than two microns.",
+   "query": "dairy processing plant",
+   "alt": [
+    "food factory machine"
+   ],
+   "short": "High pressure breaks the fat into tiny droplets.",
+   "chapter": "Homogenizing"
+  },
+  {
+   "text": "Those tiny droplets are the secret to a creamy texture. Without this step, the fat would clump and the ice cream would feel greasy.",
+   "query": "milk splash slow motion",
+   "alt": [
+    "cream texture"
+   ],
+   "short": "That's what makes it creamy."
+  },
+  {
+   "text": "The cooled mix rests in ageing tanks at about two to five degrees Celsius, usually for at least four hours, while it's gently stirred.",
+   "query": "stainless steel tanks brewery",
+   "alt": [
+    "storage tank factory"
+   ],
+   "short": "Then the mix rests cold for hours.",
+   "chapter": "Ageing"
+  },
+  {
+   "text": "During this rest the fat starts to crystallize and the ingredients fully absorb the water. That makes the mix easier to whip later.",
+   "query": "milk tank factory",
+   "alt": [
+    "dairy factory"
+   ]
+  },
+  {
+   "text": "Flavors are added now: vanilla, cocoa, fruit purees or coffee, stirred straight into the cold mix.",
+   "query": "vanilla pods",
+   "alt": [
+    "cocoa powder chocolate"
+   ],
+   "short": "Now the flavor goes in.",
+   "chapter": "Flavoring"
+  },
+  {
+   "text": "Then comes the most important machine: the continuous freezer. It freezes the mix and whips air into it at the same time.",
+   "query": "ice cream machine",
+   "alt": [
+    "soft serve machine"
+   ],
+   "short": "The freezer freezes and whips it at once.",
+   "chapter": "Freezing"
+  },
+  {
+   "text": "The continuous freezer was invented in 1913, and the first one with a controlled air inlet arrived in 1929. That's when ice cream really became a factory food.",
+   "query": "vintage factory machine",
+   "alt": [
+    "old factory"
+   ]
+  },
+  {
+   "text": "Sharp blades scrape ice crystals off the frozen wall of a cylinder, keeping them tiny. The ice cream comes out at around minus five degrees, about half frozen.",
+   "query": "soft serve ice cream",
+   "alt": [
+    "ice cream machine pouring"
+   ],
+   "short": "It comes out soft, at about minus five."
+  },
+  {
+   "text": "Air matters more than you'd think. Without it, ice cream would be a hard block of frozen milk. The air is what makes it light and scoopable.",
+   "query": "ice cream swirl",
+   "alt": [
+    "ice cream texture close up"
+   ],
+   "short": "Whipped-in air makes it light."
+  },
+  {
+   "text": "Factories call that extra air overrun. With a hundred percent overrun, a tub is half air. Premium ice creams usually have much less, so they feel denser.",
+   "query": "ice cream scoop close up",
+   "alt": [
+    "ice cream bowl"
+   ],
+   "short": "Some tubs are half air!"
+  },
+  {
+   "text": "If the recipe calls for it, an ingredient feeder adds chocolate chips, nuts, cookie pieces or swirls of fruit sauce.",
+   "query": "chocolate chips",
+   "alt": [
+    "nuts falling"
+   ],
+   "short": "Then come the chips, nuts and swirls.",
+   "chapter": "Adding the extras"
+  },
+  {
+   "text": "The soft ice cream is pumped into tubs, cones and sticks on automated filling lines, and each one is sealed with a lid.",
+   "query": "ice cream cone",
+   "alt": [
+    "ice cream tub"
+   ],
+   "short": "It's filled into tubs and cones,",
+   "chapter": "Filling"
+  },
+  {
+   "text": "Right after filling, the products travel through a hardening tunnel where the air can reach minus forty degrees.",
+   "query": "freezer frost",
+   "alt": [
+    "frozen ice crystals"
+   ],
+   "short": "then hardened at minus forty.",
+   "chapter": "Hardening"
+  },
+  {
+   "text": "Here most of the remaining water freezes. Ice cream is hardened to around minus twenty degrees, so it keeps its shape.",
+   "query": "ice cream freezer",
+   "alt": [
+    "frozen food freezer"
+   ]
+  },
+  {
+   "text": "All along the line, samples are checked for temperature, weight, texture and bacteria before anything leaves the plant.",
+   "query": "quality control food factory",
+   "alt": [
+    "food factory worker inspection"
+   ],
+   "chapter": "Quality checks"
+  },
+  {
+   "text": "The finished ice cream is boxed and kept in giant cold stores, then shipped in refrigerated trucks to shops and supermarkets.",
+   "query": "cold storage warehouse",
+   "alt": [
+    "refrigerated truck"
+   ],
+   "short": "Then it's shipped in freezer trucks.",
+   "chapter": "Storage and shipping"
+  },
+  {
+   "text": "When a production run ends, hot water and cleaning solutions are pumped through every pipe and tank, so the next batch starts perfectly clean.",
+   "query": "factory cleaning stainless steel",
+   "alt": [
+    "washing industrial equipment"
+   ]
+  },
+  {
+   "text": "And finally it lands in a freezer near you, ready to be scooped. From a dairy farm to your cone, that's how ice cream is made.",
+   "query": "ice cream scoop",
+   "alt": [
+    "ice cream shop"
+   ],
+   "short": "And that's how ice cream is made.",
+   "chapter": "Ready to eat"
+  }
+ ],
+ "shorts": [
+  {
+   "accent": "PART 1 · FARM TO MIX",
+   "scenes": [
+    0,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "title": "How Ice Cream Is Made 🍦 Part 1: Farm to Mix #shorts",
+   "outro": "Part two: how it's frozen.",
+   "intro": "Part 1: from the dairy farm to the ice cream mix — blending, pasteurizing at about 80 °C and homogenizing."
+  },
+  {
+   "accent": "PART 2 · MIX TO FREEZER",
+   "scenes": [
+    11,
+    13,
+    14,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    24,
+    26
+   ],
+   "title": "How Ice Cream Is Made 🍦 Part 2: Mix to Freezer #shorts",
+   "intro": "Part 2: ageing, the continuous freezer that whips in air, extras, filling and hardening at −40 °C."
+  }
+ ],
+ "publish": false,
+ "privacy": "public"
+}
