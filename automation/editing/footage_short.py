@@ -158,10 +158,10 @@ def build(plan_id: str, voice: str = "af_heart", speed: float = 1.0) -> Path:
               "highpass=f=75,equalizer=f=3500:t=q:w=1.5:g=2,"
               "acompressor=threshold=-20dB:ratio=3:attack=8:release=150:makeup=3,"
               "aecho=0.85:0.6:40:0.07,asplit=2[voice][vkey]")
-    fc.append(f"[0:a]aresample=48000,aformat=channel_layouts=mono,apad=whole_dur={total:.3f},volume=-6dB[amb]")
+    fc.append(f"[0:a]aresample=48000,aformat=channel_layouts=mono,apad=whole_dur={total:.3f},volume={plan.get('ambience_db', -6)}dB[amb]")
     fc.append("[vkey]asplit=2[k1][k2]")
-    fc.append("[amb][k1]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=350[ambd]")
-    fc.append(f"[3:a]aresample=48000,aformat=channel_layouts=mono,atrim=0:{total:.3f},volume={a['music_volume_db'] - 2}dB,"
+    fc.append(f"[amb][k1]sidechaincompress=threshold=0.02:ratio={plan.get('duck_ratio', 6)}:attack=15:release=350[ambd]")
+    fc.append(f"[3:a]aresample=48000,aformat=channel_layouts=mono,atrim=0:{total:.3f},volume={a['music_volume_db'] - 2 + plan.get('music_offset_db', 0)}dB,"
               f"afade=t=in:d=1,afade=t=out:st={max(0, total - 2):.3f}:d=2[mus]")
     fc.append("[mus][k2]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=400[musd]")
     fc.append(f"[voice][ambd][musd]amix=inputs=3:normalize=0:duration=first,"
