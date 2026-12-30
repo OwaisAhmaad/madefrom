@@ -1,0 +1,118 @@
+{
+ "visual_tag": "Animated illustration",
+ "title": [
+  "HOW GLASS BOTTLES",
+  "ARE MADE"
+ ],
+ "highlight": [
+  "sand",
+  "cullet",
+  "furnace",
+  "gobs",
+  "parison",
+  "blow",
+  "annealing",
+  "cameras",
+  "pallets",
+  "1,500",
+  "550"
+ ],
+ "ambience_db": -4,
+ "duck_ratio": 3,
+ "music_offset_db": -2,
+ "format": "shorts",
+ "crf": 20,
+ "title_accent": "FROM SAND TO BOTTLE",
+ "clips": [
+  {
+   "file": "production/footage/glass/S00.mp4",
+   "narration": [
+    [
+     0.25,
+     "This glowing drop will become a glass bottle."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/glass/S01.mp4",
+   "narration": [
+    [
+     0.25,
+     "Sand, soda ash, limestone and recycled glass"
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/glass/S02.mp4",
+   "narration": [
+    [
+     0.25,
+     "melt in a furnace at about 1,500 degrees."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/glass/S03.mp4",
+   "narration": [
+    [
+     0.25,
+     "A blade cuts the molten glass into gobs."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/glass/S04.mp4",
+   "narration": [
+    [
+     0.25,
+     "The first mold shapes each gob into a parison,"
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/glass/S05.mp4",
+   "narration": [
+    [
+     0.25,
+     "then air blows it into a bottle."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/glass/S06.mp4",
+   "narration": [
+    [
+     0.25,
+     "An oven cools it slowly so it won't crack,"
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/glass/S07.mp4",
+   "narration": [
+    [
+     0.25,
+     "cameras check for cracks,"
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/glass/S08.mp4",
+   "narration": [
+    [
+     0.25,
+     "and they're packed for shipping."
+    ]
+   ]
+  }
+ ],
+ "end_hold": {
+  "seconds": 3.0,
+  "narration": [
+   [
+    0.2,
+    "Follow MadeFrom for more."
+   ]
+  ]
+ }
+}

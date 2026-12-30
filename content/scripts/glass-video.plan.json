@@ -1,0 +1,124 @@
+{
+ "visual_tag": "Animated illustration",
+ "title": [
+  "HOW GLASS BOTTLES",
+  "ARE MADE"
+ ],
+ "highlight": [
+  "sand",
+  "cullet",
+  "furnace",
+  "gobs",
+  "parison",
+  "blow",
+  "annealing",
+  "cameras",
+  "pallets",
+  "1,500",
+  "550"
+ ],
+ "ambience_db": -4,
+ "duck_ratio": 3,
+ "music_offset_db": -2,
+ "format": "long",
+ "crf": 20,
+ "title_accent": "FROM SAND TO BOTTLE",
+ "title_y": 0.08,
+ "title_until": 6.0,
+ "clips": [
+  {
+   "file": "production/footage/glass/L00.mp4",
+   "narration": [
+    [
+     0.35,
+     "This glowing drop of molten glass will become a bottle in just a few seconds. Here's how glass bottles are made."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/glass/L01.mp4",
+   "narration": [
+    [
+     0.35,
+     "It starts with simple raw materials: sand, soda ash and limestone. Factories also add crushed recycled glass, called cullet, because it melts more easily and saves energy."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/glass/L02.mp4",
+   "narration": [
+    [
+     0.35,
+     "The mix is fed into a huge gas-fired furnace that runs at around 1,500 degrees Celsius. Slowly, the grains melt into one glowing liquid."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/glass/L03.mp4",
+   "narration": [
+    [
+     0.35,
+     "The molten glass flows out through a channel called a feeder. At the end, a blade shears the stream into equal drops called gobs, each one exactly the weight of one bottle."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/glass/L04.mp4",
+   "narration": [
+    [
+     0.35,
+     "Each gob drops into the first mold of an individual section machine, the blank mold. Air or a metal plunger shapes it into a thick, upside-down preform called a parison."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/glass/L05.mp4",
+   "narration": [
+    [
+     0.35,
+     "The parison moves into a second mold, the blow mold. Compressed air inflates it against the mold walls, and in seconds it takes its final bottle shape."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/glass/L06.mp4",
+   "narration": [
+    [
+     0.35,
+     "The new bottles are still very hot, and cooling them too fast would leave hidden stress in the glass. So they pass through a long oven called an annealing lehr, reheated to around 550 degrees, then cooled slowly."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/glass/L07.mp4",
+   "narration": [
+    [
+     0.35,
+     "At the cold end, the bottles get a thin protective coating, and cameras check them for cracks, bubbles and wrong shapes. Faulty bottles are pushed off the line, and their glass can be melted again."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/glass/L08.mp4",
+   "narration": [
+    [
+     0.35,
+     "Finally, the good bottles are stacked on pallets, wrapped and shipped to drink makers, ready to be filled."
+    ]
+   ]
+  }
+ ],
+ "end_hold": {
+  "seconds": 5.5,
+  "narration": [
+   [
+    0.3,
+    "From sand to a bottle. That's how glass bottles are made."
+   ],
+   [
+    4.0,
+    "Follow MadeFrom."
+   ]
+  ]
+ }
+}
