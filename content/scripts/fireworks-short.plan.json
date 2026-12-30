@@ -1,0 +1,86 @@
+{
+ "visual_tag": "AI-generated visuals",
+ "title": [
+  "HOW FIREWORKS",
+  "ARE MADE"
+ ],
+ "title_accent": "HAPPY NEW YEAR 2027",
+ "highlight": [
+  "stars",
+  "shell",
+  "paper",
+  "launch",
+  "fuse",
+  "strontium",
+  "barium",
+  "copper",
+  "Happy"
+ ],
+ "ambience_db": -3,
+ "duck_ratio": 3,
+ "music_offset_db": -3,
+ "format": "shorts",
+ "frame": "fit_blur",
+ "fit_y": 0.31,
+ "crf": 21,
+ "clips": [
+  {
+   "file": "production/footage/fire-flow/slowS-01.mp4",
+   "narration": [
+    [
+     0.2,
+     "Fireworks start by hand: colored stars packed into a paper shell."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/fire-flow/slowS-02.mp4",
+   "narration": [
+    [
+     0.2,
+     "It's wrapped in layers of paper, then dried."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/fire-flow/slowS-03.mp4",
+   "narration": [
+    [
+     0.2,
+     "On show day, shells go into launch tubes, wired to a computer."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/fire-flow/slowS-04.mp4",
+   "narration": [
+    [
+     0.2,
+     "A lift charge shoots it up, and a fuse times the burst."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/fire-flow/slowS-05.mp4",
+   "narration": [
+    [
+     0.2,
+     "Metal salts give the colors."
+    ],
+    [
+     3.4,
+     "Happy New Year!"
+    ]
+   ]
+  }
+ ],
+ "end_hold": {
+  "seconds": 3.2,
+  "narration": [
+   [
+    0.2,
+    "Only licensed pros handle fireworks."
+   ]
+  ]
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "visual_tag": "AI-generated visuals",
+ "title": [
+  "HOW FIREWORKS",
+  "ARE MADE"
+ ],
+ "title_accent": "HAPPY NEW YEAR 2027",
+ "highlight": [
+  "stars",
+  "shell",
+  "paper",
+  "launch",
+  "fuse",
+  "strontium",
+  "barium",
+  "copper",
+  "Happy"
+ ],
+ "ambience_db": -3,
+ "duck_ratio": 3,
+ "music_offset_db": -3,
+ "format": "long",
+ "crf": 21,
+ "title_y": 0.12,
+ "title_until": 6.0,
+ "clips": [
+  {
+   "file": "production/footage/fire-flow/slowL-01.mp4",
+   "narration": [
+    [
+     0.3,
+     "Every big firework starts on a workbench, by hand."
+    ],
+    [
+     4.4,
+     "Inside a paper shell, workers line up small pellets called stars. Each star becomes one glowing dot of color in the sky."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/fire-flow/slowL-02.mp4",
+   "narration": [
+    [
+     0.3,
+     "The shell is closed and wrapped in many layers of pasted paper."
+    ],
+    [
+     6.2,
+     "The tighter the wrap, the rounder the burst. Then the shells dry for days."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/fire-flow/slowL-03.mp4",
+   "narration": [
+    [
+     0.3,
+     "On show day, the shells are loaded into rows of launch tubes."
+    ],
+    [
+     5.4,
+     "Licensed technicians wire every tube to an electronic firing system, so each shot goes off on cue."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/fire-flow/slowL-04.mp4",
+   "narration": [
+    [
+     0.3,
+     "A lift charge throws the shell high into the sky,"
+    ],
+    [
+     4.6,
+     "while a timed fuse burns inside. At the top, the fuse sets off the burst."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/fire-flow/slowL-05.mp4",
+   "narration": [
+    [
+     0.3,
+     "The stars light up and fly out in a sphere."
+    ],
+    [
+     3.8,
+     "Their colors come from metal salts: strontium for red, barium for green, copper for blue."
+    ],
+    [
+     11.6,
+     "Happy New Year!"
+    ]
+   ]
+  }
+ ],
+ "end_hold": {
+  "seconds": 9.0,
+  "narration": [
+   [
+    0.3,
+    "That's how fireworks are made. Never try this at home: only licensed professionals handle fireworks."
+   ],
+   [
+    7.5,
+    "Follow MadeFrom."
+   ]
+  ]
+ }
+}
