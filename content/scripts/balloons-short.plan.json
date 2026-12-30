@@ -1,0 +1,108 @@
+{
+ "visual_tag": "Animated illustration",
+ "title": [
+  "HOW PARTY BALLOONS",
+  "ARE MADE"
+ ],
+ "highlight": [
+  "latex",
+  "rubber",
+  "color",
+  "dipped",
+  "coagulant",
+  "bead",
+  "oven",
+  "100",
+  "strip",
+  "party"
+ ],
+ "ambience_db": -8,
+ "duck_ratio": 3,
+ "music_offset_db": 1,
+ "format": "shorts",
+ "crf": 20,
+ "title_accent": "FROM TREE SAP TO PARTY",
+ "clips": [
+  {
+   "file": "production/footage/balloons/S00.mp4",
+   "narration": [
+    [
+     0.25,
+     "This is how party balloons are made."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/balloons/S01.mp4",
+   "narration": [
+    [
+     0.25,
+     "It starts as milky sap from rubber trees."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/balloons/S02.mp4",
+   "narration": [
+    [
+     0.25,
+     "The latex is mixed with color,"
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/balloons/S03.mp4",
+   "narration": [
+    [
+     0.25,
+     "then balloon-shaped forms are dipped in it."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/balloons/S04.mp4",
+   "narration": [
+    [
+     0.25,
+     "Brushes roll the neck into a rim,"
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/balloons/S05.mp4",
+   "narration": [
+    [
+     0.25,
+     "an oven cures the rubber,"
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/balloons/S06.mp4",
+   "narration": [
+    [
+     0.25,
+     "and air pops them off the forms."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/balloons/S07.mp4",
+   "narration": [
+    [
+     0.25,
+     "Tested, packed, and ready to party!"
+    ]
+   ]
+  }
+ ],
+ "end_hold": {
+  "seconds": 3.0,
+  "narration": [
+   [
+    0.2,
+    "Follow MadeFrom for more."
+   ]
+  ]
+ }
+}

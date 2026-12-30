@@ -1,0 +1,114 @@
+{
+ "visual_tag": "Animated illustration",
+ "title": [
+  "HOW PARTY BALLOONS",
+  "ARE MADE"
+ ],
+ "highlight": [
+  "latex",
+  "rubber",
+  "color",
+  "dipped",
+  "coagulant",
+  "bead",
+  "oven",
+  "100",
+  "strip",
+  "party"
+ ],
+ "ambience_db": -8,
+ "duck_ratio": 3,
+ "music_offset_db": 1,
+ "format": "long",
+ "crf": 20,
+ "title_accent": "FROM TREE SAP TO PARTY",
+ "title_y": 0.08,
+ "title_until": 6.0,
+ "clips": [
+  {
+   "file": "production/footage/balloons/L00.mp4",
+   "narration": [
+    [
+     0.35,
+     "Ever wondered how a party balloon is made? It starts with a tree, and ends with a dip."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/balloons/L01.mp4",
+   "narration": [
+    [
+     0.35,
+     "Most party balloons are made from natural latex, a milky sap collected from rubber trees by cutting thin grooves in the bark."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/balloons/L02.mp4",
+   "narration": [
+    [
+     0.35,
+     "At the factory, the latex is mixed with color, water and curing agents that will make it stretchy and strong."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/balloons/L03.mp4",
+   "narration": [
+    [
+     0.35,
+     "Rows of balloon-shaped forms are dipped first into a coagulant, which helps the latex stick, and then into the colored latex. A thin, even layer clings to every form."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/balloons/L04.mp4",
+   "narration": [
+    [
+     0.35,
+     "Next, spinning brushes roll the edge at the neck into a tight ring called the bead. That's the part you stretch over your lips to blow it up."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/balloons/L05.mp4",
+   "narration": [
+    [
+     0.35,
+     "The coated forms are washed in hot water, then cured in an oven at around 100 degrees Celsius for about twenty minutes. That turns soft latex into tough, elastic rubber."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/balloons/L06.mp4",
+   "narration": [
+    [
+     0.35,
+     "Finally, puffs of air and spinning brushes strip the finished balloons off the forms, and they drop into bins."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/balloons/L07.mp4",
+   "narration": [
+    [
+     0.35,
+     "Samples are blown up to test for holes and strength. Then the balloons are packed, ready for your next party."
+    ]
+   ]
+  }
+ ],
+ "end_hold": {
+  "seconds": 7.0,
+  "narration": [
+   [
+    0.3,
+    "From tree sap to a party balloon. That's how balloons are made."
+   ],
+   [
+    5.2,
+    "Follow MadeFrom."
+   ]
+  ]
+ }
+}
