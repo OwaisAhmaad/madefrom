@@ -1,0 +1,114 @@
+{
+ "visual_tag": "Animated illustration",
+ "title": [
+  "HOW CALENDARS",
+  "ARE PRINTED"
+ ],
+ "highlight": [
+  "computer",
+  "CMYK",
+  "plate",
+  "press",
+  "cut",
+  "Thirteen",
+  "Wire-O",
+  "subscribe",
+  "bell",
+  "2027"
+ ],
+ "ambience_db": -8,
+ "duck_ratio": 3,
+ "music_offset_db": 1,
+ "format": "long",
+ "crf": 20,
+ "title_accent": "HAPPY NEW YEAR 2027",
+ "title_y": 0.06,
+ "title_until": 0.0,
+ "clips": [
+  {
+   "file": "production/footage/calendar/L00.mp4",
+   "narration": [
+    [
+     0.35,
+     "Out with the old, in with the new. Here's how the calendar on your wall gets printed."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/calendar/L01.mp4",
+   "narration": [
+    [
+     0.35,
+     "It starts on a computer. Designers lay out a cover and twelve months, with photos, dates and holidays, all in four ink colors called CMYK."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/calendar/L02.mp4",
+   "narration": [
+    [
+     0.35,
+     "For offset printing, a laser creates one printing plate for each ink: cyan, magenta, yellow and black."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/calendar/L03.mp4",
+   "narration": [
+    [
+     0.35,
+     "On the press, each plate prints its color onto big sheets of paper, one after another. Together, those four inks make every color in the photos."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/calendar/L04.mp4",
+   "narration": [
+    [
+     0.35,
+     "The printed sheets are stacked and cut to the exact calendar size with a powerful guillotine cutter."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/calendar/L05.mp4",
+   "narration": [
+    [
+     0.35,
+     "Then the pages are gathered in order: the cover, then January through December. Thirteen pages in all."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/calendar/L06.mp4",
+   "narration": [
+    [
+     0.35,
+     "A machine punches a row of holes along the top, and a double-loop wire called Wire-O binds the pages, so every month can flip all the way over."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/calendar/L07.mp4",
+   "narration": [
+    [
+     0.35,
+     "Finally, the calendars are wrapped and boxed, ready for the new year."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/calendar/L08.mp4",
+   "narration": [
+    [
+     0.35,
+     "If you enjoyed this, please subscribe to MadeFrom and hit the bell icon, so you never miss how things are made. Happy New Year!"
+    ]
+   ]
+  }
+ ],
+ "end_hold": {
+  "seconds": 0.8,
+  "narration": []
+ }
+}

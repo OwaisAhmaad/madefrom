@@ -1,0 +1,112 @@
+{
+ "visual_tag": "Animated illustration",
+ "title": [
+  "HOW CALENDARS",
+  "ARE PRINTED"
+ ],
+ "highlight": [
+  "computer",
+  "CMYK",
+  "plate",
+  "press",
+  "cut",
+  "Thirteen",
+  "Wire-O",
+  "subscribe",
+  "bell",
+  "2027"
+ ],
+ "ambience_db": -8,
+ "duck_ratio": 3,
+ "music_offset_db": 1,
+ "format": "shorts",
+ "crf": 20,
+ "title_accent": "HAPPY NEW YEAR 2027",
+ "clips": [
+  {
+   "file": "production/footage/calendar/S00.mp4",
+   "narration": [
+    [
+     0.25,
+     "This is how calendars are printed."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/calendar/S01.mp4",
+   "narration": [
+    [
+     0.25,
+     "Designed on a computer in four inks,"
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/calendar/S02.mp4",
+   "narration": [
+    [
+     0.25,
+     "a laser makes one plate per color,"
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/calendar/S03.mp4",
+   "narration": [
+    [
+     0.25,
+     "and the press prints them on paper."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/calendar/S04.mp4",
+   "narration": [
+    [
+     0.25,
+     "The sheets are cut to size,"
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/calendar/S05.mp4",
+   "narration": [
+    [
+     0.25,
+     "gathered into thirteen pages,"
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/calendar/S06.mp4",
+   "narration": [
+    [
+     0.25,
+     "and bound with wire."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/calendar/S07.mp4",
+   "narration": [
+    [
+     0.25,
+     "Ready for 2027!"
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/calendar/S08.mp4",
+   "narration": [
+    [
+     0.25,
+     "Subscribe and hit the bell for more!"
+    ]
+   ]
+  }
+ ],
+ "end_hold": {
+  "seconds": 0.6,
+  "narration": []
+ }
+}
