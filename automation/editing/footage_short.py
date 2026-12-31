@@ -105,7 +105,7 @@ def build(plan_id: str, voice: str = "af_heart", speed: float = 1.0) -> Path:
         out = work / f"part{i}.mp4"
         slow = "" if sp == 1.0 else f"setpts=PTS/{sp},minterpolate=fps={fps}:mi_mode=mci:mc_mode=aobmc:vsbmc=1,"
         atempo = [] if sp == 1.0 else ["-af", f"atempo={sp}"]
-        if plan.get("frame") == "fit_blur":
+        if plan["clips"][i].get("frame", plan.get("frame")) == "fit_blur":
             # whole landscape shot, sharp, centred over a blurred, darkened copy of itself
             fy = int(H * plan.get("fit_y", 0.31))
             vf = (f"{slow}split=2[bg][fg];"
