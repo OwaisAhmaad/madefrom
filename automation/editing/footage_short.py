@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 from pathlib import Path
 
 import soundfile as sf
@@ -65,12 +66,13 @@ def _card_png(card: dict, W: int, H: int, out: Path) -> Path:
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     big, small = card["text"], card.get("sub", "")
-    fb, fs = brand_font(int(W * 0.095), 800), brand_font(int(W * 0.040), 700)
-    while d.textlength(big, font=fb) > W * 0.78:
+    U = min(W, 1080) * (0.62 if W > H else 1.0)
+    fb, fs = brand_font(int(U * 0.095), 800), brand_font(int(U * (0.058 if W > H else 0.040)), 700)
+    while d.textlength(big, font=fb) > min(W, 1080) * 0.78:
         fb = brand_font(fb.size - 4, 800)
     while small and d.textlength(small, font=fs) > W * 0.78:
         fs = brand_font(fs.size - 2, 700)
-    bw = max(d.textlength(big, font=fb), d.textlength(small, font=fs) if small else 0) + W * 0.10
+    bw = max(d.textlength(big, font=fb), d.textlength(small, font=fs) if small else 0) + min(W, 1080) * 0.10
     bh = fb.size * 1.25 + (fs.size * 1.5 if small else 0) + W * 0.05
     x0, y0 = (W - bw) / 2, H * card.get("y", 0.17)
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -155,8 +157,10 @@ def build(plan_id: str, voice: str = "af_heart", speed: float = 1.0) -> Path:
         if cc.get("zoom"):  # [z_start, z_end] slow push-in / pull-out (punch-in feel on a cut)
             z0, z1 = cc["zoom"]
             nf = max(1, int(dur * fps))
-            zm = (f"fps={fps},scale=2560:1440:flags=lanczos,zoompan=z='{z0}+({z1}-{z0})*on/{nf}':d=1:"
-                  f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1280x720:fps={fps},")
+            sw, sh = (int(v) for v in subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                      "stream=width,height", "-of", "csv=p=0", str(ROOT / f)], capture_output=True, text=True).stdout.strip().split(",")[:2])
+            zm = (f"fps={fps},scale={sw * 2}:{sh * 2}:flags=lanczos,zoompan=z='{z0}+({z1}-{z0})*on/{nf}':d=1:"
+                  f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={sw}x{sh}:fps={fps},")
         out = work / f"part{i}.mp4"
         slow = "" if sp == 1.0 else f"setpts=PTS/{sp},minterpolate=fps={fps}:mi_mode=mci:mc_mode=aobmc:vsbmc=1,"
         slow = slow + zm
