@@ -1,5 +1,5 @@
 {
- "title": "How Superbikes Are Made 🏍️ From Steel to Speed (Inside the Factory)",
+ "title": "From Steel Tubes to 300 km/h: How a Superbike Is Born",
  "tags": [
   "how superbikes are made",
   "superbike factory",
@@ -14,11 +14,19 @@
   "madefrom",
   "how motorcycles are made"
  ],
- "description": "How is a superbike built? Robots weld steel tubes into a light trellis frame, technicians assemble the engine and tighten every bolt to an exact torque, robots spray layers of paint and clear coat, the bike comes together on the assembly line, and finally it's tested on a dynamometer before it hits the road.\n\nAbout these visuals: the scenes are AI-generated (Google Flow / Veo) to illustrate the real steps. They are not footage from a real factory. Narration is an AI voice (Kokoro).\n\nPlease subscribe to MadeFrom and hit the 🔔 bell so you never miss how things are made!\n#Superbike #HowItsMade #Motorcycle",
+ "description": "From bare steel tubes to a 300 km/h machine. How is a superbike built? Robots weld steel tubes into a light trellis frame, technicians assemble the engine and tighten every bolt to an exact torque, robots spray layers of paint and clear coat, the bike comes together on the assembly line, and finally it's tested on a dynamometer before it hits the road.\n\nAbout these visuals: the scenes are AI-generated (Google Flow / Veo) to illustrate the real steps. They are not footage from a real factory. Narration is an AI voice (Kokoro).\n\nPlease subscribe to MadeFrom and hit the 🔔 bell so you never miss how things are made!\n#Superbike #HowItsMade #Motorcycle",
  "youtube": {
   "url": "https://youtu.be/6Uu-g6VFKCw",
   "published": "2026-12-31",
   "visibility": "public",
   "altered_content": true
- }
+ },
+ "thumbnail": "media:superbike-video-thumb-v2.png",
+ "history": [
+  {
+   "date": "2027-01-01",
+   "change": "CTR fix: new title + thumbnail v2 (0 -> 300 KM/H)",
+   "old_title": "How Superbikes Are Made 🏍️ From Steel to Speed (Inside the Factory)"
+  }
+ ]
 }
