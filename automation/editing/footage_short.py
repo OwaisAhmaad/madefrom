@@ -198,8 +198,14 @@ def build(plan_id: str, voice: str = "af_heart", speed: float = 1.0) -> Path:
     ass = write_ass(cues, ROOT / "production" / "subtitles" / f"{plan_id}.ass", W, H,
                     set(plan.get("highlight", [])))
 
-    # 5. overlay: disclosure tag (top-left) + brand watermark
-    tag = text_overlay("", W, H, work / "tag.png", plan.get("visual_tag", "AI-generated visuals"))
+    # 5. overlay: optional on-screen tag (top-left, off by default: AI disclosure is done via YouTube's
+    #    "altered content" setting + the description) + brand watermark
+    if plan.get("show_visual_tag"):
+        tag = text_overlay("", W, H, work / "tag.png", plan.get("visual_tag", "AI-generated visuals"))
+    else:
+        from PIL import Image
+        tag = work / "tag.png"
+        Image.new("RGBA", (W, H), (0, 0, 0, 0)).save(tag)
     brand = load_config("brand")
     wm = ROOT / brand["watermark"]["file"]
     wm_w = int(W * (0.26 if shorts else 0.14))

@@ -5,7 +5,8 @@
   manufacturer sites, universities, government/standards bodies, Britannica, peer-reviewed or trade publications.
 - No invented numbers. If sources disagree, say "about" / give a range.
 - Sources listed in the description ("Sources:"), with names of real pages actually read.
-- AI/animated visuals always disclosed (description + on-screen tag + YouTube altered-content setting when realistic).
+- AI visuals disclosed via YouTube's "altered content" setting (when realistic) + one line in the description.
+  No on-screen "AI-generated" tag (owner's choice); set `"show_visual_tag": true` in a plan only if ever needed.
 
 ## 2. Script for retention
 - Hook in the first 3 seconds: the most surprising fact or the finished product ("This started as sand.").
