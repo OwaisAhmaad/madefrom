@@ -1,0 +1,11 @@
+{
+ "created": "2027-01-01",
+ "playlists": [
+  {"title": "How Vehicles Are Made: Superbikes, Cars & More", "match": ["Superbike"], "next": ["cars", "F1 tyres", "motorcycle helmets"]},
+  {"title": "How Food Is Made: Snack & Dessert Factory Series", "match": ["Potato Chips", "Ice Cream", "Chocolate"]},
+  {"title": "How Everyday Things Are Made: Glass, Paper & More", "match": ["Glass Bottles", "Calendars", "Balloons"]},
+  {"title": "How Party & New Year Things Are Made: Fireworks & More", "match": ["Fireworks", "Balloons", "Calendars"]},
+  {"title": "60-Second Factory Tours: How Things Are Made Shorts", "match": ["#shorts"]}
+ ],
+ "rule": "Every new upload goes into its topic playlist AND (if a Short) the 60-Second Factory Tours playlist."
+}
