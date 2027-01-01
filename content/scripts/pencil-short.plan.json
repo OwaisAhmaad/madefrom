@@ -1,0 +1,244 @@
+{
+ "format": "shorts",
+ "frame": "fit_blur",
+ "fit_scale": 1.32,
+ "fit_y": 0.3,
+ "pro": true,
+ "grade": "warm",
+ "grade_strength": 0.7,
+ "sfx_cuts": true,
+ "sfx_db": -19,
+ "visual_tag": "AI-generated visuals",
+ "title": [
+  "THERE'S NO LEAD",
+  "IN YOUR PENCIL"
+ ],
+ "title_accent": "SO WHAT IS IT?",
+ "title_y": 0.09,
+ "title_until": 2.48,
+ "highlight": [
+  "lead",
+  "graphite",
+  "1564",
+  "clay",
+  "harder",
+  "darker",
+  "thousand",
+  "cedar",
+  "sandwich",
+  "billion",
+  "subscribe",
+  "bell"
+ ],
+ "ambience_db": -8,
+ "duck_ratio": 6,
+ "music_offset_db": -2,
+ "crf": 19,
+ "cards": [
+  {
+   "t": 2.78,
+   "d": 7.46,
+   "text": "1564",
+   "sub": "GRAPHITE FOUND IN ENGLAND"
+  },
+  {
+   "t": 14.82,
+   "d": 3.6,
+   "text": "MORE CLAY = HARDER",
+   "sub": "MORE GRAPHITE = DARKER"
+  },
+  {
+   "t": 20.0,
+   "d": 5.1,
+   "text": "~1,000\u00b0C",
+   "sub": "CORES FIRED IN A KILN"
+  },
+  {
+   "t": 25.900000000000002,
+   "d": 5.71,
+   "text": "CEDAR SANDWICH",
+   "sub": "2 SLATS + GRAPHITE CORES"
+  },
+  {
+   "t": 36.88,
+   "d": 3.4,
+   "text": "14 BILLION",
+   "sub": "PENCILS A YEAR (EST.)"
+  }
+ ],
+ "clips": [
+  {
+   "file": "production/footage/pencil-flow/pencil-flow-01.mp4",
+   "ss": 0,
+   "seconds": 2.477,
+   "speed": 1.0,
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "narration": [
+    [
+     0.25,
+     "There is zero lead in your pencil."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/pencil-flow/pencil-flow-01.mp4",
+   "ss": 2.6,
+   "seconds": 2.698,
+   "speed": 0.678,
+   "zoom": [
+    1.55,
+    1.45
+   ],
+   "narration": [
+    [
+     0.25,
+     "In 1564, people in England found a black rock they called lead. It was graphite."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/pencil-flow/pencil-flow-01.mp4",
+   "ss": 5.298,
+   "seconds": 2.698,
+   "speed": 0.678,
+   "zoom": [
+    1.0,
+    1.06
+   ],
+   "narration": []
+  },
+  {
+   "file": "production/footage/pencil-flow/pencil-flow-02.mp4",
+   "ss": 0,
+   "seconds": 4.001,
+   "speed": 0.913,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "narration": [
+    [
+     0.25,
+     "Today, graphite powder is mixed with clay and water into a thick paste."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/pencil-flow/pencil-flow-02.mp4",
+   "ss": 4,
+   "seconds": 4.001,
+   "speed": 0.913,
+   "zoom": [
+    1.45,
+    1.32
+   ],
+   "narration": [
+    [
+     0.24,
+     "More clay makes a harder pencil. More graphite makes it darker."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/pencil-flow/pencil-flow-03.mp4",
+   "ss": 0,
+   "seconds": 3.052,
+   "speed": 1.0,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "narration": [
+    [
+     0.25,
+     "The paste is squeezed into thin rods, then baked at around one thousand degrees Celsius."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/pencil-flow/pencil-flow-03.mp4",
+   "ss": 4,
+   "seconds": 3.052,
+   "speed": 1.0,
+   "zoom": [
+    1.45,
+    1.32
+   ],
+   "narration": []
+  },
+  {
+   "file": "production/footage/pencil-flow/pencil-flow-04.mp4",
+   "ss": 0,
+   "seconds": 3.254,
+   "speed": 1.0,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "narration": [
+    [
+     0.25,
+     "Machines cut grooves into cedar wood, lay the rods inside, and glue a second slab on top."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/pencil-flow/pencil-flow-04.mp4",
+   "ss": 4,
+   "seconds": 3.254,
+   "speed": 1.0,
+   "zoom": [
+    1.45,
+    1.32
+   ],
+   "narration": []
+  },
+  {
+   "file": "production/footage/pencil-flow/pencil-flow-05.mp4",
+   "ss": 0,
+   "seconds": 3.999,
+   "speed": 0.933,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "narration": [
+    [
+     0.25,
+     "That sandwich is sliced into pencils, then painted and capped with an eraser."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/pencil-flow/pencil-flow-05.mp4",
+   "ss": 4,
+   "seconds": 3.999,
+   "speed": 0.933,
+   "zoom": [
+    1.45,
+    1.32
+   ],
+   "narration": [
+    [
+     0.95,
+     "About fourteen billion pencils are made every year."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/pencil-flow/endS.mp4",
+   "frame": "cover",
+   "no_grade": true,
+   "narration": [
+    [
+     0.2,
+     "Subscribe and hit the bell!"
+    ]
+   ],
+   "seconds": 3.0
+  }
+ ]
+}

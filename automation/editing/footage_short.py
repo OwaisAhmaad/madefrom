@@ -57,6 +57,44 @@ def _title_png(plan: dict, W: int, H: int, out: Path) -> Path:
     return out
 
 
+def _card_png(card: dict, W: int, H: int, out: Path) -> Path:
+    """Fact card: big value + small label on a dark rounded panel with a brand-orange accent bar."""
+    from PIL import Image, ImageDraw, ImageFilter
+    from automation.common import brand_font
+
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    big, small = card["text"], card.get("sub", "")
+    fb, fs = brand_font(int(W * 0.095), 800), brand_font(int(W * 0.040), 700)
+    while d.textlength(big, font=fb) > W * 0.78:
+        fb = brand_font(fb.size - 4, 800)
+    while small and d.textlength(small, font=fs) > W * 0.78:
+        fs = brand_font(fs.size - 2, 700)
+    bw = max(d.textlength(big, font=fb), d.textlength(small, font=fs) if small else 0) + W * 0.10
+    bh = fb.size * 1.25 + (fs.size * 1.5 if small else 0) + W * 0.05
+    x0, y0 = (W - bw) / 2, H * card.get("y", 0.17)
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle([x0 + 8, y0 + 12, x0 + bw + 8, y0 + bh + 12], radius=34, fill=(0, 0, 0, 150))
+    img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14)))
+    d.rounded_rectangle([x0, y0, x0 + bw, y0 + bh], radius=34, fill=(14, 14, 18, 225), outline=(242, 140, 40, 255), width=5)
+    d.rounded_rectangle([x0 + 26, y0 + 22, x0 + 40, y0 + bh - 22], radius=7, fill=(242, 140, 40, 255))
+    cy = y0 + W * 0.025
+    d.text((W / 2, cy), big, font=fb, fill=(255, 255, 255, 255), anchor="ma")
+    if small:
+        d.text((W / 2, cy + fb.size * 1.2), small, font=fs, fill=(242, 140, 40, 255), anchor="ma")
+    img.save(out)
+    return out
+
+
+def _whoosh(out: Path) -> Path:
+    """Short filtered-noise swoosh used on cuts (generated, no licensing needed)."""
+    if not out.exists():
+        run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anoisesrc=d=0.5:c=pink:a=0.6:r=48000",
+             "-af", "highpass=f=300,lowpass=f=5000,afade=t=in:d=0.18,afade=t=out:st=0.2:d=0.3,volume=0.8",
+             rel(out)], log, cwd=ROOT)
+    return out
+
+
 def build(plan_id: str, voice: str = "af_heart", speed: float = 1.0) -> Path:
     from automation.voice.tts import _kokoro
 
@@ -76,7 +114,8 @@ def build(plan_id: str, voice: str = "af_heart", speed: float = 1.0) -> Path:
         if not f.exists():
             raise FileNotFoundError(f"missing clip {c['file']}")
         sp = c.get("speed", 1.0)  # <1 = slow motion (frames interpolated)
-        dur = min(duration(f), c.get("seconds", 999)) / sp
+        ss = c.get("ss", 0.0)    # start offset inside the source clip (split one clip into several shots)
+        dur = min(duration(f) - ss, c.get("seconds", 999)) / sp
         clips.append((f, dur, sp))
         lines += [(t0 + s, txt) for s, txt in c["narration"]]
         t0 += dur
@@ -110,19 +149,28 @@ def build(plan_id: str, voice: str = "af_heart", speed: float = 1.0) -> Path:
         grade = "," + grade_vf(plan.get("grade", "teal_orange"), plan.get("grain", 4), strength=plan.get("grade_strength", 0.8))
     for i, (f, dur, sp) in enumerate(clips):
         g = "" if (plan["clips"][i].get("no_grade") or Path(f).name.startswith("end")) else grade
+        cc = plan["clips"][i]
+        ss = cc.get("ss", 0.0)
+        zm = ""
+        if cc.get("zoom"):  # [z_start, z_end] slow push-in / pull-out (punch-in feel on a cut)
+            z0, z1 = cc["zoom"]
+            nf = max(1, int(dur * fps))
+            zm = (f"fps={fps},scale=2560:1440:flags=lanczos,zoompan=z='{z0}+({z1}-{z0})*on/{nf}':d=1:"
+                  f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1280x720:fps={fps},")
         out = work / f"part{i}.mp4"
         slow = "" if sp == 1.0 else f"setpts=PTS/{sp},minterpolate=fps={fps}:mi_mode=mci:mc_mode=aobmc:vsbmc=1,"
+        slow = slow + zm
         atempo = [] if sp == 1.0 else ["-af", f"atempo={sp}"]
         if plan["clips"][i].get("frame", plan.get("frame")) == "fit_blur":
             # whole landscape shot, sharp, centred over a blurred, darkened copy of itself
             fy = int(H * plan.get("fit_y", 0.31))
             vf = (f"{slow}split=2[bg][fg];"
                   f"[bg]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:3,eq=brightness=-0.12:saturation=0.9[b];"
-                  f"[fg]scale={W}:-2:flags=lanczos,unsharp=5:5:0.6[f];[b][f]overlay=0:{fy}{g},fps={fps},format={enc['pix_fmt']}")
+                  f"[fg]scale={int(W * plan.get('fit_scale', 1.0)) // 2 * 2}:-2:flags=lanczos,crop={W}:ih,unsharp=5:5:0.6[f];[b][f]overlay=0:{fy}{g},fps={fps},format={enc['pix_fmt']}")
         else:
             vf = (f"{slow}scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},"
                   f"unsharp=5:5:0.6{g},fps={fps},format={enc['pix_fmt']}")
-        run(["ffmpeg", "-y", "-v", "error", "-i", rel(f), *atempo, "-t", f"{dur:.3f}",
+        run(["ffmpeg", "-y", "-v", "error", "-ss", f"{ss:.3f}", "-i", rel(f), *atempo, "-t", f"{dur:.3f}",
              "-filter_complex" if ("split" in vf or "[" in vf) else "-vf", vf,
              "-c:v", enc["vcodec"], "-preset", enc["preset"], "-crf", "18",
              "-c:a", "aac", "-ar", str(enc["audio_rate"]), "-ac", "2", rel(out)], log, cwd=ROOT)
@@ -173,21 +221,44 @@ def build(plan_id: str, voice: str = "af_heart", speed: float = 1.0) -> Path:
     fc.append(f"[3:a]aresample=48000,aformat=channel_layouts=mono,atrim=0:{total:.3f},volume={a['music_volume_db'] - 2 + plan.get('music_offset_db', 0)}dB,"
               f"afade=t=in:d=1,afade=t=out:st={max(0, total - 2):.3f}:d=2[mus]")
     fc.append("[mus][k2]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=400[musd]")
-    fc.append(f"[voice][ambd][musd]amix=inputs=3:normalize=0:duration=first,"
+    mix_in, n_mix = "[voice][ambd][musd]", 3
+    if plan.get("sfx_cuts", plan.get("pro", True)) and len(clips) > 1:
+        (ROOT / "assets" / "sfx").mkdir(parents=True, exist_ok=True)
+        wh = _whoosh(ROOT / "assets" / "sfx" / "whoosh.wav")
+        cuts, acc = [], 0.0
+        for _, d_, _ in clips[:-1]:
+            acc += d_
+            cuts.append(acc)
+        base = sum(1 for t in inputs if t == "-i")
+        for j, tc in enumerate(cuts):
+            inputs += ["-i", rel(wh)]
+            ms = max(0, int((tc - 0.22) * 1000))
+            fc.append(f"[{base + j}:a]aresample=48000,aformat=channel_layouts=mono,adelay={ms}|{ms},volume={plan.get('sfx_db', -17)}dB[sx{j}]")
+        fc.append("".join(f"[sx{j}]" for j in range(len(cuts))) + f"amix=inputs={len(cuts)}:normalize=0[sfx]")
+        mix_in, n_mix = mix_in + "[sfx]", 4
+    fc.append(f"{mix_in}amix=inputs={n_mix}:normalize=0:duration=first,"
               f"loudnorm=I={a['target_lufs']}:TP={a['true_peak']}:LRA=11,aresample=48000[aout]")
     # picture: hold last frame for the end card, overlays, burned subtitles
     fc.append(f"[0:v]tpad=stop_mode=clone:stop_duration={hold_s:.3f}[vh]")
     fc.append(f"[2:v]scale={wm_w}:-1,format=rgba,colorchannelmixer=aa={brand['watermark']['opacity']}[wm]")
     fc.append(f"[vh][1:v]overlay=0:0[vt];[vt][wm]overlay=W-w-{brand['watermark']['margin_px']}:{brand['watermark']['margin_px']}[vw]")
     if title_png:
+        ti = sum(1 for t in inputs if t == "-i")
         inputs += ["-i", rel(title_png)]
-        ti = 4 + len(voiced)
         until = plan.get("title_until")
         en = "" if until is None else f":enable='lte(t,{until})'"
         fc.append(f"[vw][{ti}:v]overlay=0:0{en}[vw2]")
         vw = "vw2"
     else:
         vw = "vw"
+    for j, card in enumerate(plan.get("cards", [])):
+        png = _card_png(card, W, H, work / f"card{j}.png")
+        ci = sum(1 for t in inputs if t == "-i")
+        inputs += ["-loop", "1", "-t", f"{total:.3f}", "-i", rel(png)]
+        a0, a1 = card["t"], card["t"] + card.get("d", 3.0)
+        fc.append(f"[{ci}:v]format=rgba,fade=t=in:st={a0}:d=0.18:alpha=1,fade=t=out:st={a1 - 0.2:.2f}:d=0.2:alpha=1[cd{j}]")
+        fc.append(f"[{vw}][cd{j}]overlay=0:0:enable='between(t,{a0},{a1})'[vc{j}]")
+        vw = f"vc{j}"
     fc.append(f"[{vw}]subtitles={rel(ass)}:fontsdir=assets/fonts,format={enc['pix_fmt']}[vout]")
     out_dir = ROOT / "output" / ("shorts" if shorts else "long-form")
     out_dir.mkdir(parents=True, exist_ok=True)
