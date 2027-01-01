@@ -23,7 +23,8 @@
   "playlists": [
    "60-Second Factory Tours: How Things Are Made Shorts",
    "How Everyday Things Are Made: Glass, Paper & More"
-  ]
+  ],
+  "related_video": "https://youtu.be/oySmrHv0cRM"
  },
  "qc": {
   "hook": "text + motion in first 0.1s; punch-in cuts at 2.5/6.5/10.4s",
