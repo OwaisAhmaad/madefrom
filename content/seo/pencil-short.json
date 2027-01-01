@@ -1,5 +1,5 @@
 {
- "title": "There's No Lead in Your Pencil! How Pencils Are Made ✏️ #shorts",
+ "title": "There's No Lead in Your Pencil! How Pencils Are Made #shorts",
  "tags": [
   "how pencils are made",
   "pencil lead",
@@ -14,5 +14,21 @@
   "science facts",
   "factory process"
  ],
- "description": "There's no lead in a pencil, and there never was. The core is graphite mixed with clay, fired in a kiln at around 1,000°C, then sandwiched between two grooved slats of cedar wood and cut into pencils. ✏️\n\nFacts in this Short:\n• In 1564, a deposit of pure graphite was found in Borrowdale, England. People thought it was lead, and the name stuck.\n• More clay = a harder pencil, more graphite = a softer, darker one.\n• Roughly 14 billion pencils are made every year (estimate).\n\nSources:\n- British Library: The history of the pencil\n- NPR (2016): Trace the remarkable history of the humble pencil\n- Discovery UK: How are pencils made?\n- Blackwing: How Blackwing pencils are made\n- West Texas A&M University (Prof. C. Baird): Why is lead used in pencils?\n\nVisuals are AI-generated (Google Flow / Veo) to illustrate the real steps, not footage from a real factory. AI narration (Kokoro). Subscribe and hit the 🔔 bell!\n\n#shorts #HowItsMade #Pencil"
+ "description": "There's no lead in a pencil, and there never was. The core is graphite mixed with clay, fired in a kiln at around 1,000°C, then sandwiched between two grooved slats of cedar wood and cut into pencils. ✏️\n\nFacts in this Short:\n• In 1564, a deposit of pure graphite was found in Borrowdale, England. People thought it was lead, and the name stuck.\n• More clay = a harder pencil, more graphite = a softer, darker one.\n• Roughly 14 billion pencils are made every year (estimate).\n\nSources:\n- British Library: The history of the pencil\n- NPR (2016): Trace the remarkable history of the humble pencil\n- Discovery UK: How are pencils made?\n- Blackwing: How Blackwing pencils are made\n- West Texas A&M University (Prof. C. Baird): Why is lead used in pencils?\n\nVisuals are AI-generated (Google Flow / Veo) to illustrate the real steps, not footage from a real factory. AI narration (Kokoro). Subscribe and hit the 🔔 bell!\n\n#shorts #HowItsMade #Pencil",
+ "youtube": {
+  "url": "https://youtube.com/shorts/ugdpBRDxOFw",
+  "published": "2027-01-01",
+  "visibility": "public",
+  "altered_content": true,
+  "playlists": [
+   "60-Second Factory Tours: How Things Are Made Shorts",
+   "How Everyday Things Are Made: Glass, Paper & More"
+  ]
+ },
+ "qc": {
+  "hook": "text + motion in first 0.1s; punch-in cuts at 2.5/6.5/10.4s",
+  "pacing": "12 shots, ~3-4s each, no dead air except 1.1s end tail",
+  "audio": "-15.1 LUFS integrated, -1.3 dBTP, LRA 2.7",
+  "accuracy": "all claims checked; 'miners' changed to 'people' (sources differ on who found it)"
+ }
 }
