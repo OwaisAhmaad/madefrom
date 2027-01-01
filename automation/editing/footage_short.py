@@ -94,6 +94,9 @@ def build(plan_id: str, voice: str = "af_heart", speed: float = 1.0) -> Path:
         audio, sr = k.create(txt, voice=voice, speed=speed, lang="en-gb" if voice.startswith("b") else "en-us")
         p = vdir / f"line{i:02d}_{voice}.wav"
         sf.write(p, audio, sr)
+        if plan.get("pro", True):
+            from automation.editing.pro import voice_fx
+            voice_fx(p)
         voiced.append((start, txt, p, len(audio) / sr))
     for (s1, t1, _, d1), (s2, _, _, _) in zip(voiced, voiced[1:]):
         if s1 + d1 > s2 + 0.05:
@@ -101,7 +104,12 @@ def build(plan_id: str, voice: str = "af_heart", speed: float = 1.0) -> Path:
 
     # 3. picture: scale each clip to the frame (cover), light sharpen, concat, hold the last frame
     parts = []
+    grade = ""
+    if plan.get("pro", True) and plan.get("grade", "teal_orange"):
+        from automation.editing.pro import grade_vf
+        grade = "," + grade_vf(plan.get("grade", "teal_orange"), plan.get("grain", 4), strength=plan.get("grade_strength", 0.8))
     for i, (f, dur, sp) in enumerate(clips):
+        g = "" if (plan["clips"][i].get("no_grade") or Path(f).name.startswith("end")) else grade
         out = work / f"part{i}.mp4"
         slow = "" if sp == 1.0 else f"setpts=PTS/{sp},minterpolate=fps={fps}:mi_mode=mci:mc_mode=aobmc:vsbmc=1,"
         atempo = [] if sp == 1.0 else ["-af", f"atempo={sp}"]
@@ -110,12 +118,12 @@ def build(plan_id: str, voice: str = "af_heart", speed: float = 1.0) -> Path:
             fy = int(H * plan.get("fit_y", 0.31))
             vf = (f"{slow}split=2[bg][fg];"
                   f"[bg]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:3,eq=brightness=-0.12:saturation=0.9[b];"
-                  f"[fg]scale={W}:-2:flags=lanczos,unsharp=5:5:0.6[f];[b][f]overlay=0:{fy},fps={fps},format={enc['pix_fmt']}")
+                  f"[fg]scale={W}:-2:flags=lanczos,unsharp=5:5:0.6[f];[b][f]overlay=0:{fy}{g},fps={fps},format={enc['pix_fmt']}")
         else:
             vf = (f"{slow}scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},"
-                  f"unsharp=5:5:0.6,fps={fps},format={enc['pix_fmt']}")
+                  f"unsharp=5:5:0.6{g},fps={fps},format={enc['pix_fmt']}")
         run(["ffmpeg", "-y", "-v", "error", "-i", rel(f), *atempo, "-t", f"{dur:.3f}",
-             "-filter_complex" if "split" in vf else "-vf", vf,
+             "-filter_complex" if ("split" in vf or "[" in vf) else "-vf", vf,
              "-c:v", enc["vcodec"], "-preset", enc["preset"], "-crf", "18",
              "-c:a", "aac", "-ar", str(enc["audio_rate"]), "-ac", "2", rel(out)], log, cwd=ROOT)
         parts.append(out)
@@ -155,9 +163,10 @@ def build(plan_id: str, voice: str = "af_heart", speed: float = 1.0) -> Path:
         fc.append(f"[{4 + i}:a]aresample=48000,aformat=channel_layouts=mono,adelay={ms}|{ms}[v{i}]")
         vlabels.append(f"[v{i}]")
     fc.append(f"{''.join(vlabels)}amix=inputs={len(vlabels)}:normalize=0,apad=whole_dur={total:.3f},"
-              "highpass=f=75,equalizer=f=3500:t=q:w=1.5:g=2,"
-              "acompressor=threshold=-20dB:ratio=3:attack=8:release=150:makeup=3,"
-              "aecho=0.85:0.6:40:0.07,asplit=2[voice][vkey]")
+              + ("aecho=0.85:0.6:35:0.05," if plan.get("pro", True) else
+                 "highpass=f=75,equalizer=f=3500:t=q:w=1.5:g=2,"
+                 "acompressor=threshold=-20dB:ratio=3:attack=8:release=150:makeup=3,aecho=0.85:0.6:40:0.07,")
+              + "asplit=2[voice][vkey]")
     fc.append(f"[0:a]aresample=48000,aformat=channel_layouts=mono,apad=whole_dur={total:.3f},volume={plan.get('ambience_db', -6)}dB[amb]")
     fc.append("[vkey]asplit=2[k1][k2]")
     fc.append(f"[amb][k1]sidechaincompress=threshold=0.02:ratio={plan.get('duck_ratio', 6)}:attack=15:release=350[ambd]")

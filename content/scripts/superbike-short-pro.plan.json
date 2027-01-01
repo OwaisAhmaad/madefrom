@@ -1,0 +1,94 @@
+{
+ "visual_tag": "AI-generated visuals",
+ "title": [
+  "HOW SUPERBIKES",
+  "ARE MADE"
+ ],
+ "title_accent": "FROM STEEL TO SPEED",
+ "highlight": [
+  "frame",
+  "weld",
+  "engine",
+  "torque",
+  "paint",
+  "assembly",
+  "tested",
+  "dynamometer",
+  "subscribe",
+  "bell"
+ ],
+ "ambience_db": -2,
+ "duck_ratio": 3,
+ "music_offset_db": -3,
+ "format": "shorts",
+ "frame": "fit_blur",
+ "fit_y": 0.31,
+ "crf": 21,
+ "clips": [
+  {
+   "file": "production/footage/bike-flow/slowS-01.mp4",
+   "narration": [
+    [
+     0.2,
+     "This is how a superbike is made."
+    ],
+    [
+     3.0,
+     "Robots weld the frame."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/bike-flow/slowS-02.mp4",
+   "narration": [
+    [
+     0.2,
+     "The engine is built by hand, bolt by bolt."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/bike-flow/slowS-03.mp4",
+   "narration": [
+    [
+     0.2,
+     "Robots spray the glossy paint,"
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/bike-flow/slowS-04.mp4",
+   "narration": [
+    [
+     0.2,
+     "and everything comes together on the line."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/bike-flow/slowS-05.mp4",
+   "narration": [
+    [
+     0.2,
+     "Then it's tested at full power!"
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/bike-flow/endS.mp4",
+   "frame": "cover",
+   "narration": [
+    [
+     0.2,
+     "Subscribe and hit the bell!"
+    ]
+   ],
+   "no_grade": true
+  }
+ ],
+ "end_hold": {
+  "seconds": 0.4,
+  "narration": []
+ },
+ "pro": true
+}
