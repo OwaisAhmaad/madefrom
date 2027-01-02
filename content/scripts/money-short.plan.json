@@ -1,0 +1,219 @@
+{
+ "format": "shorts",
+ "frame": "fit_blur",
+ "fit_scale": 1.32,
+ "fit_y": 0.3,
+ "pro": true,
+ "grade": "punchy",
+ "grade_strength": 0.55,
+ "sfx_cuts": true,
+ "sfx_db": -19,
+ "title": [
+  "YOUR MONEY",
+  "ISN'T PAPER"
+ ],
+ "title_accent": "SO WHAT IS IT?",
+ "title_y": 0.09,
+ "title_until": 2.28,
+ "ambience_db": -8,
+ "duck_ratio": 6,
+ "music_offset_db": -2,
+ "crf": 19,
+ "highlight": [
+  "paper",
+  "cotton",
+  "linen",
+  "trees",
+  "thirty-two",
+  "feel",
+  "cameras",
+  "guillotines",
+  "four",
+  "subscribe",
+  "bell"
+ ],
+ "cards": [
+  {
+   "t": 2.5799999999999996,
+   "d": 5.0,
+   "text": "75% COTTON",
+   "sub": "+ 25% LINEN \u00b7 NO WOOD PULP"
+  },
+  {
+   "t": 8.08,
+   "d": 3.6,
+   "text": "32 NOTES",
+   "sub": "PER PRINTED SHEET"
+  },
+  {
+   "t": 13.25,
+   "d": 3.1,
+   "text": "RAISED INK",
+   "sub": "YOU CAN FEEL IT"
+  },
+  {
+   "t": 22.5,
+   "d": 3.2,
+   "text": "4.1\u00a2",
+   "sub": "TO PRINT ONE $1 NOTE (2025)"
+  }
+ ],
+ "clips": [
+  {
+   "file": "production/footage/money-flow/money-flow-01.mp4",
+   "ss": 0.0,
+   "seconds": 2.285,
+   "speed": 1.0,
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "narration": [
+    [
+     0.25,
+     "Your money isn't made of paper."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/money-flow/money-flow-01.mp4",
+   "ss": 3.0,
+   "seconds": 2.7,
+   "speed": 1.0,
+   "zoom": [
+    1.4,
+    1.28
+   ],
+   "narration": [
+    [
+     0.25,
+     "It's seventy-five percent cotton and twenty-five percent linen. No trees at all."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/money-flow/money-flow-02.mp4",
+   "ss": 0.0,
+   "seconds": 2.7,
+   "speed": 1.0,
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "narration": []
+  },
+  {
+   "file": "production/footage/money-flow/money-flow-03.mp4",
+   "ss": 0.0,
+   "seconds": 1.999,
+   "speed": 0.676,
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "narration": [
+    [
+     0.25,
+     "The fibers become sheets, and giant presses print thirty-two notes at a time."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/money-flow/money-flow-03.mp4",
+   "ss": 2.0,
+   "seconds": 1.999,
+   "speed": 0.676,
+   "zoom": [
+    1.35,
+    1.22
+   ],
+   "narration": [
+    [
+     2.39,
+     "Special ink is pressed on so hard, you can feel it."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/money-flow/money-flow-03.mp4",
+   "ss": 4.0,
+   "seconds": 2.957,
+   "speed": 1.0,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "narration": []
+  },
+  {
+   "file": "production/footage/money-flow/money-flow-04.mp4",
+   "ss": 0.0,
+   "seconds": 1.345,
+   "speed": 1.0,
+   "zoom": [
+    1.35,
+    1.22
+   ],
+   "narration": [
+    [
+     0.25,
+     "Cameras check every sheet for flaws."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/money-flow/money-flow-04.mp4",
+   "ss": 4.0,
+   "seconds": 1.345,
+   "speed": 1.0,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "narration": []
+  },
+  {
+   "file": "production/footage/money-flow/money-flow-05.mp4",
+   "ss": 0.0,
+   "seconds": 3.326,
+   "speed": 1.0,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "narration": [
+    [
+     0.25,
+     "Then guillotines slice them into single notes."
+    ],
+    [
+     3.17,
+     "And printing a one-dollar bill costs about four cents."
+    ]
+   ]
+  },
+  {
+   "file": "production/footage/money-flow/money-flow-05.mp4",
+   "ss": 4.0,
+   "seconds": 3.326,
+   "speed": 1.0,
+   "zoom": [
+    1.4,
+    1.28
+   ],
+   "narration": []
+  },
+  {
+   "file": "production/footage/pencil-flow/endS.mp4",
+   "frame": "cover",
+   "no_grade": true,
+   "seconds": 3.0,
+   "narration": [
+    [
+     0.2,
+     "Subscribe and hit the bell!"
+    ]
+   ]
+  }
+ ]
+}
